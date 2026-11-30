@@ -3,11 +3,15 @@ import { SocialLinks } from "@/components/social-links";
 import { CookieSettingsButton } from "./cookie-consent";
 import { SiteBrand } from "./site-brand";
 import { officeCall, officePhone, officeWhatsApp } from "@/lib/office-contact";
+import { developerName, independenceNotice } from "@/lib/operator";
 export function CopyrightNotice() {
   return (
-    <p className="container footer-copyright">
-      © {new Date().getUTCFullYear()} Wassa East Constituency
-    </p>
+    <div className="container footer-copyright">
+      <p>
+        © {new Date().getUTCFullYear()} {developerName}
+      </p>
+      <p className="footer-independence">{independenceNotice}</p>
+    </div>
   );
 }
 export function SiteFooter() {

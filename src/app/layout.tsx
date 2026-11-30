@@ -22,7 +22,7 @@ const creato = localFont({
 });
 export function generateMetadata(): Metadata {
   return {
-    applicationName: "Wassa East Projects",
+    applicationName: "Wassa East Project Tracker",
     appleWebApp: {
       capable: true,
       title: "Wassa East",
@@ -48,8 +48,8 @@ export function generateMetadata(): Metadata {
         ? { index: false, follow: false }
         : undefined,
     title: {
-      default: "Wassa East Projects | Our communities. Our progress.",
-      template: "%s | Wassa East Projects",
+      default: "Wassa East Project Tracker | Our communities. Our progress.",
+      template: "%s | Wassa East Project Tracker",
     },
     description:
       "Explore approved project information, progress and evidence from Wassa East Constituency.",

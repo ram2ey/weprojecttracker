@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MpProfile } from "@/components/mp-profile";
+import { independenceNotice } from "@/lib/operator";
 import { pageMetadata } from "@/lib/site";
 const executives = [
   ["Isaac Agyemang Agyekum", "Chairman"],
@@ -66,8 +67,9 @@ export default function About() {
       <section className="detail-section about-reading">
         <h2>How project updates are reviewed</h2>
         <p>
-          Authorised constituency office staff prepare, check and approve
-          project records before they are published. The previous approved
+          Project records are checked and approved before they are published,
+          using information and photographs approved by the Office of the Member
+          of Parliament for Wassa East Constituency. The previous approved
           version remains public while changes are prepared.
         </p>
         <p>
@@ -75,6 +77,8 @@ export default function About() {
           Each record identifies its information source and latest approved
           update.
         </p>
+        <h2>Who runs this website</h2>
+        <p>{independenceNotice}</p>
         <div className="action-row">
           <Link className="text-link" href="/projects">
             Explore projects

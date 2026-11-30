@@ -132,9 +132,9 @@ export function InstallTracker({
             {state === "installed" ? "Wassa East app" : "Install App"}
           </Dialog.Title>
           <Dialog.Description>
-            Add Wassa East Projects to your home screen. This version requires
-            an internet connection. Installing from this website does not need
-            an app store.
+            Add Wassa East Project Tracker to your home screen. This version
+            requires an internet connection. Installing from this website does
+            not need an app store.
           </Dialog.Description>
           {state === "installed" ? (
             <p>

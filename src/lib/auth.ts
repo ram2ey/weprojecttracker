@@ -10,7 +10,7 @@ function createAuth() {
   validateRuntime();
   const db = getDb();
   return betterAuth({
-    appName: "Wassa East Projects",
+    appName: "Wassa East Project Tracker",
     baseURL: appUrl(),
     secret: process.env.BETTER_AUTH_SECRET,
     database: drizzleAdapter(db, { provider: "pg", schema }),

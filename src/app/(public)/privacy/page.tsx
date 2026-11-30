@@ -2,6 +2,7 @@ import Link from "next/link";
 import { contactDelivery } from "@/lib/contact-delivery";
 import { pageMetadata } from "@/lib/site";
 import { backupStatus } from "@/lib/backup-status";
+import { developerEmail, developerMailto, developerName } from "@/lib/operator";
 
 export const metadata = pageMetadata(
   "Privacy & Cookies",
@@ -16,7 +17,7 @@ export default async function Privacy() {
   return (
     <div className="container section narrow">
       <h1>Privacy &amp; Cookies</h1>
-      <p className="subtle-note">Last updated: 12 November 2026</p>
+      <p className="subtle-note">Last updated: 30 November 2026</p>
       <section className="detail-section">
         <h2>Favourites and phone layout</h2>
         <p>
@@ -58,12 +59,19 @@ export default async function Privacy() {
         </p>
       </section>
       <section className="detail-section">
-        <h2>Who manages this website</h2>
+        <h2>Who runs this website and app</h2>
         <p>
-          This project information website is managed by the Office of the
-          Member of Parliament for Wassa East Constituency, under the public
-          name Wassa East Constituency. The office is responsible for how
-          information is handled through this service.
+          This website and the Wassa East Project Tracker Android app are
+          independently developed, owned and run by {developerName}, who is
+          responsible for how information is handled through this service.
+          Contact: <a href={developerMailto}>{developerEmail}</a>.
+        </p>
+        <p>
+          The Office of the Member of Parliament for Wassa East Constituency has
+          given permission for its approved project information, photographs and
+          updates to be published here. This is not an official app or website
+          of the Government of Ghana or of the Office of the Member of
+          Parliament.
         </p>
       </section>
       <section className="detail-section">
@@ -101,22 +109,22 @@ export default async function Privacy() {
           contain IP addresses.
         </p>
         <p>
-          Office staff can close new comments and hide or restore comments.
-          Hidden names and messages remain private and recoverable; hiding is
-          not deletion. Comments have no automatic expiry in this version. To
+          Staff can close new comments and hide or restore comments. Hidden
+          names and messages remain private and recoverable; hiding is not
+          deletion. Comments have no automatic expiry in this version. To
           request removal or raise a concern, use Report on the comment or
-          contact the office. Without verified visitor accounts, the office
-          cannot automatically verify authorship. Public and hidden comments may
-          be included in private recovery copies.
+          contact us using the details in Questions and requests below. Without
+          verified visitor accounts, we cannot automatically verify authorship.
+          Public and hidden comments may be included in private recovery copies.
         </p>
         <p>
-          Reporting a comment sends the office the comment and the reason you
-          choose, if any. Reports are anonymous: the website stores a one-way
-          hash of your browser’s wassa_comment_guard cookie only to ignore a
-          repeat report of the same comment, and no IP address. Reporting also
-          counts towards hashed, short-lived rate limits. The comment stays
-          visible until office staff review it. Your browser also remembers
-          which comments you reported so the Report button can say so.
+          Reporting a comment sends staff the comment and the reason you choose,
+          if any. Reports are anonymous: the website stores a one-way hash of
+          your browser’s wassa_comment_guard cookie only to ignore a repeat
+          report of the same comment, and no IP address. Reporting also counts
+          towards hashed, short-lived rate limits. The comment stays visible
+          until staff review it. Your browser also remembers which comments you
+          reported so the Report button can say so.
         </p>
       </section>
       <section className="detail-section">
@@ -152,7 +160,7 @@ export default async function Privacy() {
           does not store visitor IDs, IP addresses, browser details, referrers,
           search text or filter choices, and authenticated staff sessions are
           excluded. Statistics show page views and popular pages, not unique
-          visitors. Only signed-in office staff can view the statistics.
+          visitors. Only signed-in staff can view the statistics.
         </p>
         <p>
           Daily statistics cover up to 90 days. Expired aggregates are removed
@@ -165,12 +173,12 @@ export default async function Privacy() {
       <section className="detail-section">
         <h2>Android app and offline page</h2>
         <p>
-          The Wassa East Android app shows this same website without a browser
-          address bar, using Google Chrome on your phone. It collects nothing
-          beyond what this page describes for the website and contains no
-          advertising or analytics code of its own. Because it uses Chrome, it
-          shares this website’s saved favourites, notification choices and
-          cookie preferences with Chrome on the same phone.
+          The Wassa East Project Tracker Android app shows this same website
+          without a browser address bar, using Google Chrome on your phone. It
+          collects nothing beyond what this page describes for the website and
+          contains no advertising or analytics code of its own. Because it uses
+          Chrome, it shares this website’s saved favourites, notification
+          choices and cookie preferences with Chrome on the same phone.
         </p>
         <p>
           The website installs a small background script in your browser (a
@@ -234,10 +242,16 @@ export default async function Privacy() {
       <section className="detail-section">
         <h2>Questions and requests</h2>
         <p>
-          Contact the office to ask about your information, request access or
-          correction, or raise a privacy concern. The office will consider
-          deletion requests alongside any information it needs to retain for
-          legitimate duties.
+          Email {developerName} at{" "}
+          <a href={developerMailto}>{developerEmail}</a> to ask about your
+          information, request access, correction or deletion, or raise a
+          privacy concern. Deletion requests are considered alongside any
+          information that must be kept for security or legitimate operational
+          needs.
+        </p>
+        <p>
+          For questions about a project itself, or about information you shared
+          with the office by phone or WhatsApp, contact the office directly.
         </p>
         <Link className="text-link" href="/contact">
           Contact the office

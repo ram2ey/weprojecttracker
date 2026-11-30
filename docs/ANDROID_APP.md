@@ -19,7 +19,7 @@ Decisions behind the app's scope are in the Phase 0 notes and the user's choices
 
 | Variable                    | Value                                                                                                                                                                                     |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ANDROID_PACKAGE_NAME`      | The app's package name, for example `com.wassaeast.projects` (permanent once published)                                                                                                   |
+| `ANDROID_PACKAGE_NAME`      | The app's package name: `com.wassaeast.tracker` (permanent once published; see DECISIONS.md)                                                                                              |
 | `ANDROID_CERT_FINGERPRINTS` | SHA-256 signing fingerprints, comma separated: the **Play App Signing** key from Play Console › Test and release › App integrity, plus the upload key while testing locally signed builds |
 
 Changing them needs a restart, not a rebuild. Check the result with Google's [Statement List tester](https://developers.google.com/digital-asset-links/tools/generator). If the association fails, the app still opens but shows a browser bar.
@@ -29,7 +29,8 @@ Changing them needs a restart, not a rebuild. Check the result with Google's [St
 Use [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) with the live manifest (`https://wassaeastprojecttracker.com/manifest.webmanifest`). Settings that differ from Bubblewrap's defaults:
 
 - Start URL: `/news?app=android`
-- Package name: the value chosen for `ANDROID_PACKAGE_NAME`
+- Package name: `com.wassaeast.tracker`, the same as `ANDROID_PACKAGE_NAME`
+- App name: `Wassa East Project Tracker`; launcher name: `Wassa East` (both come from the manifest)
 - `enableNotifications: true`, so web push is shown as the app's notifications (Android 13+ asks permission on the first "Turn on notifications" tap)
 - A white-on-transparent monochrome icon for the status bar (`monochromeIconUrl`); this does not exist yet
 - Target the current Play target SDK (API 36 when checked in November 2026)

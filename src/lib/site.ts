@@ -19,7 +19,7 @@ export function pageMetadata(
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      siteName: "Wassa East Projects",
+      siteName: "Wassa East Project Tracker",
       title,
       description,
       url: path,
@@ -28,7 +28,7 @@ export function pageMetadata(
           url: "/api/og",
           width: 1200,
           height: 630,
-          alt: "Wassa East Projects — Our communities. Our progress.",
+          alt: "Wassa East Project Tracker — Our communities. Our progress.",
         },
       ],
     },
@@ -48,7 +48,7 @@ export function contentMetadata(record: PublicContent): Metadata {
     ...pageMetadata(record.payload.title, description, path),
     openGraph: {
       type: "article",
-      siteName: "Wassa East Projects",
+      siteName: "Wassa East Project Tracker",
       url: path,
       title: record.payload.title,
       description,

@@ -1,5 +1,7 @@
 # Phase 0 decision record — Wassa East project register
 
+> **Superseded in part on 30 November 2026.** The publisher name, the office-owned Play Console account, the public app title ("Wassa East Projects"), the Android package identifier and the draft introduction below no longer apply. The app is now run independently by the developer under the Office's consent letter, named **Wassa East Project Tracker**, with package `com.wassaeast.tracker`. See [DECISIONS.md](DECISIONS.md). The rest of this record is kept as history.
+
 Updated **6 November 2026**. Status: **product/technical decisions and email provider confirmed; mailbox setup and Play registration/verification preparation in progress**. This record separates confirmed answers from unresolved operational tasks.
 
 ## Confirmed by the user

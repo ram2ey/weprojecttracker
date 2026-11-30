@@ -4,18 +4,32 @@ The product decisions behind this project, and the work that is still open. They
 
 When a decision changes, update its entry and give the new date. Don't delete the old reasoning without replacing it.
 
-## Current status (24 Nov 2026)
+## Current status (30 Nov 2026)
 
 - The website is live at https://wassaeastprojecttracker.com and deploys automatically when changes are merged into `main` ([AUTOMATIC_DEPLOYMENT.md](AUTOMATIC_DEPLOYMENT.md)).
 - Step 1 of the Google Play app (the website side) is live: PR #28, plus PR #29 for the release tag fix.
-- Step 2, the Android build with Bubblewrap, is ready to start: the package name and account type are decided. See [Open work](#open-work).
+- Step 2, the Android build with Bubblewrap, is ready to start: the package name, app name and account type are decided. See [Open work](#open-work).
 - Release reliability fixes are done (PRs #31 and #32).
+- The app is run independently by the developer under a consent letter from the Office of the MP (30 Nov 2026, below).
 
 ## Decisions
 
+### Independent developer, consent letter, package and name (30 Nov 2026)
+
+The Office of the Member of Parliament for Wassa East Constituency has given a written consent letter ("Letter of consent for the publication of a constituency project tracking application"). It replaces the earlier plan in [PHASE_0_DECISIONS.md](PHASE_0_DECISIONS.md) for an office-owned publisher and Play account.
+
+- **Who runs it:** the website and app are independently developed, owned, operated and maintained by **Ramsey Kwabena Asmah**. They do not represent the Government of Ghana or the Office of the MP. The Office permits use of the constituency's name, the MP's name and approved photographs (where usage rights are held), and approved project information, photographs and updates.
+- **App name: "Wassa East Project Tracker"**, with **"Wassa East"** under the icon. This replaces "Wassa East Projects" in the install details, page titles and link previews.
+- **Package name: `com.wassaeast.tracker`.** This replaces `com.wassaeast.projects` (24 Nov, below) before any build was made, because the letter names it. It is permanent once the first build is uploaded.
+- **Play developer account:** personal, account name **ram2ey**, registered with the developer account email given in the letter.
+- **On the website:** the footer, the app's More tab and About carry a notice that the app is independent and not official, with the Office's permission for its content. The privacy page names the developer as responsible for the service and gives the developer email for privacy requests (the email named in the letter, approved by the developer for public use). Contact details for project enquiries are still the office's.
+- **The letter is the evidence for Google:** upload it with the government-app declaration, and answer that this is **not** an official government app. Before submitting, the letter needs the Office's letterhead and contact details (it refers to them), a date and the MP's signature, ideally with the office stamp.
+- **Still open:** the letter says the developer "manages the publication of project updates". Office staff still have Admin accounts that can publish. Either the developer publishes, or the letter should be reworded (for example "together with authorised office staff"). The About page wording ("checked and approved before they are published") is true either way.
+- _Why:_ the store listing, the privacy policy, the app and the letter given to Google must all describe the same developer.
+
 ### Google Play app: package name and account (24 Nov 2026)
 
-- **Package name: `com.wassaeast.projects`.** It is permanent once the first build is uploaded. It is also the value for `ANDROID_PACKAGE_NAME` in Coolify.
+- ~~**Package name: `com.wassaeast.projects`.**~~ Replaced on 30 Nov 2026 by `com.wassaeast.tracker` (above), before any build. It is permanent once the first build is uploaded. It is also the value for `ANDROID_PACKAGE_NAME` in Coolify.
 - **Play developer account: personal.** Google's rules for personal accounts created after 13 Nov 2023:
   - the app must run a **closed test with at least 12 testers opted in continuously for 14 days** before production access can be requested. Internal and open tests don't count, and production access is still a separate review ([Google's testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465));
   - the developer name shown on the listing is the account holder's.
@@ -70,12 +84,13 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ### Android app, step 2: build and submit
 
-Package `com.wassaeast.projects` on a personal Play account (decided 24 Nov 2026, above). The build will be done on the office's other laptop, which already builds Android apps, so some tools may be installed there already.
+Package `com.wassaeast.tracker` on a personal Play account named ram2ey (decided 30 Nov 2026, above). The build will be done on the office's other laptop, which already builds Android apps, so some tools may be installed there already.
 
 **Before starting (the account holder):**
 
 - **Play Console account ready:** the fee is paid and identity and phone verification are complete. Identity checks can take days.
-- **App name:** the website's install details use **"Wassa East Projects"**, with **"Wassa East"** under the icon. Use these unless the office decides otherwise.
+- **App name:** **"Wassa East Project Tracker"**, with **"Wassa East"** under the icon, as in the website's install details and the consent letter. Use the same name for the Play listing title.
+- **Consent letter ready for Google:** on the Office's letterhead, dated and signed (see 30 Nov 2026, above).
 - **Two backup places for the signing key**, for example the password manager plus a USB stick.
 - **Start recruiting testers:** at least 12, ideally 15 or more, with Android phones and the Gmail addresses they use for Play.
 
@@ -98,10 +113,10 @@ Total: about 1.5–2.5 GB. Android Studio and an emulator are not needed; test o
 1. **Set up the build machine:** JDK 17 and the Android SDK (Bubblewrap can install both).
 2. **Build** the app with Bubblewrap, using the settings in [ANDROID_APP.md](ANDROID_APP.md). This creates the upload key; back it up the same day (below).
 3. **Create the app in Play Console** with that package name, and upload the first build to the internal test track. Play Console then shows the Play App Signing SHA-256 fingerprint.
-4. **Set `ANDROID_PACKAGE_NAME=com.wassaeast.projects` and `ANDROID_CERT_FINGERPRINTS`** in Coolify, using that fingerprint, and redeploy. Check that `/.well-known/assetlinks.json` now returns the statement and that the app opens without a browser address bar. Until both are set, the file returns 404.
+4. **Set `ANDROID_PACKAGE_NAME=com.wassaeast.tracker` and `ANDROID_CERT_FINGERPRINTS`** in Coolify, using that fingerprint, and redeploy. Check that `/.well-known/assetlinks.json` now returns the statement and that the app opens without a browser address bar. Until both are set, the file returns 404.
 5. **Recruit at least 12 testers** with Android phones and Google accounts, and start the closed test. Keep at least 12 opted in for 14 days in a row.
 6. **Meanwhile:**
-   - complete the store listing (with who runs the app and where its information comes from), screenshots, content rating, target audience, Data safety form and government-app declaration ([GOOGLE_PLAY_SUBMISSION_PLAN.md](GOOGLE_PLAY_SUBMISSION_PLAN.md));
+   - complete the store listing (with who runs the app and where its information comes from), screenshots, content rating, target audience, Data safety form and government-app declaration, answering "not an official government app" and attaching the consent letter ([GOOGLE_PLAY_SUBMISSION_PLAN.md](GOOGLE_PLAY_SUBMISSION_PLAN.md));
    - fix what testers report.
 7. **Apply for production access** after the 14 days, then submit the production release.
 

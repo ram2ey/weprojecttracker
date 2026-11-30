@@ -1,6 +1,6 @@
 # Browser installation
 
-The public menu includes **Install App**. The app is named **Wassa East Projects**, with **Wassa East** as its short home-screen name. `/manifest.webmanifest` declares a standalone launch at `/`, the app ID/scope, theme and icons. Apple web-app metadata and a 180px touch icon support iPhone home-screen launch. The 192px, 512px and maskable PNGs reuse the existing constituency crest; regenerate them with `node scripts/generate-app-icons.mjs`.
+The public menu includes **Install App**. The app is named **Wassa East Project Tracker**, with **Wassa East** as its short home-screen name. `/manifest.webmanifest` declares a standalone launch at `/`, the app ID/scope, theme and icons. Apple web-app metadata and a 180px touch icon support iPhone home-screen launch. The 192px, 512px and maskable PNGs reuse the existing constituency crest; regenerate them with `node scripts/generate-app-icons.mjs`.
 
 This release requires internet access. It adds no offline pages, background sync or content caching. The existing retirement worker still removes old `wassa-public-*` caches and unregisters itself. Installation is independent of analytics consent and does not create a public account.
 
