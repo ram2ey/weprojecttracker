@@ -60,6 +60,7 @@ services:
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
       NOTIFICATION_ENCRYPTION_KEY: ${NOTIFICATION_ENCRYPTION_KEY:-}
+      NOTIFICATION_DAILY_LIMIT: ${NOTIFICATION_DAILY_LIMIT:-3}
     command: [npm, run, db:migrate]
     mem_limit: 512m
     cpus: 0.5

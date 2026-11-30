@@ -68,6 +68,9 @@ test(
     process.env.VAPID_SUBJECT = "https://tracker.example.test";
     process.env.NOTIFICATION_ENCRYPTION_KEY =
       randomBytes(32).toString("base64url");
+    // These tests send many notifications to one device; the daily limit has
+    // its own test below.
+    process.env.NOTIFICATION_DAILY_LIMIT = "1000";
     let created = false;
     try {
       await admin.query(`CREATE DATABASE "${name}"`);
@@ -438,6 +441,65 @@ test(
           assert.equal(await claimJob(), null);
           await changeNews(reviewer, { action: "withdraw", id, version: 4 });
           assert.equal((await inbox(token, "all", 1)).items.length, 0);
+        },
+      );
+      await t.test(
+        "a burst of updates notifies each phone at most the daily limit, and Updates still lists them all",
+        async () => {
+          const reader = (
+            await followTopic(null, { kind: "news", target: "all" })
+          ).createdToken!;
+          const readerDevice = (await deviceFor(reader))!;
+          await saveSubscription(reader, subscription());
+          process.env.NOTIFICATION_DAILY_LIMIT = "2";
+          const stories: string[] = [];
+          try {
+            for (const title of ["Burst one", "Burst two", "Burst three"]) {
+              const id = randomUUID();
+              stories.push(id);
+              await changeNews(author, {
+                action: "submit",
+                id,
+                version: 0,
+                removePhoto: false,
+                fields: {
+                  kind: "News",
+                  title,
+                  summary: "Burst summary",
+                  detail: "Burst detail",
+                  project: "",
+                  caption: "",
+                },
+              });
+              await changeNews(reviewer, { action: "approve", id, version: 1 });
+            }
+            await fanoutEvents();
+            const sent: string[] = [];
+            for (let job = await claimJob(); job; job = await claimJob())
+              await deliverJob(job, async () => {
+                sent.push(job!.device_id);
+                return { status: 201 };
+              });
+            assert.equal(sent.filter((d) => d === readerDevice).length, 2);
+            const states = (
+              await pool.query(
+                "SELECT state FROM notification_receipt WHERE device_id=$1 ORDER BY state",
+                [readerDevice],
+              )
+            ).rows.map((r) => r.state);
+            assert.deepEqual(states, ["sent", "sent", "skipped"]);
+            assert.equal((await inbox(reader, "for-you", 1)).items.length, 3);
+          } finally {
+            process.env.NOTIFICATION_DAILY_LIMIT = "1000";
+            // Later tests count the main device's Updates; withdrawn stories
+            // drop out of every feed.
+            for (const id of stories)
+              await changeNews(reviewer, {
+                action: "withdraw",
+                id,
+                version: 2,
+              });
+          }
         },
       );
       await t.test(

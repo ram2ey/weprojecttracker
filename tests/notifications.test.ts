@@ -5,6 +5,7 @@ import webpush from "web-push";
 import {
   allowedEndpoint,
   cookieToken,
+  dailyPushLimit,
   newToken,
   encryptSubscription,
   decryptSubscription,
@@ -107,4 +108,10 @@ test("enabled delivery requires matching VAPID keys and a separate encryption ke
   assert.throws(() =>
     pushConfiguration({ ...env, NOTIFICATION_ENCRYPTION_KEY: "" }),
   );
+});
+test("phones get at most three notifications a day unless configured otherwise", () => {
+  assert.equal(dailyPushLimit({}), 3);
+  assert.equal(dailyPushLimit({ NOTIFICATION_DAILY_LIMIT: "5" }), 5);
+  for (const invalid of ["0", "-1", "2.5", "many", ""])
+    assert.equal(dailyPushLimit({ NOTIFICATION_DAILY_LIMIT: invalid }), 3);
 });

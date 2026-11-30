@@ -61,13 +61,17 @@ async function main() {
   await onWhite("icon-maskable-512.png", 512, 400);
   // Monochrome: white on transparent. Android draws notification icons from
   // the shape only, so the colours would otherwise show as a white square.
-  await sharp(
-    Buffer.from(
-      brandMarkSvg({ size: 512, arch: "#ffffff", keystone: "#ffffff" }),
-    ),
-  )
-    .png()
-    .toFile(brand + "icon-monochrome-512.png");
+  // The 512 px version is the manifest's monochrome icon (used by the Android
+  // app); the 96 px badge is the status-bar icon for website notifications.
+  for (const [filename, size] of [
+    ["icon-monochrome-512.png", 512],
+    ["badge-96.png", 96],
+  ] as const)
+    await sharp(
+      Buffer.from(brandMarkSvg({ size, arch: "#ffffff", keystone: "#ffffff" })),
+    )
+      .png()
+      .toFile(brand + filename);
   await writeFavicon();
 }
 main().catch((e) => {

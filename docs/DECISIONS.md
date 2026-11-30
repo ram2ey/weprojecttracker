@@ -14,6 +14,21 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### Notifications: daily limit per phone (30 Nov 2026)
+
+- **Each phone gets at most three notifications for any 24 hours of updates** (`NOTIFICATION_DAILY_LIMIT`, default 3). Further updates are not pushed but still appear in Updates and the bell's count.
+- This adds to "Notifications: everything by default" (12 Nov, below), which is unchanged: everyone still subscribes to everything with one tap.
+- _Why:_ approving many projects at once, such as entering the launch projects, would otherwise send every subscriber one notification per project. Android's guidance and Play's spam policies discourage that, and people who are flooded turn notifications off or uninstall.
+- The policy research behind this is in [ANDROID_APP.md](ANDROID_APP.md#notifications-and-play-policy).
+
+### One signing key for Play and the website APK (30 Nov 2026)
+
+- **The Android app is also offered as an APK at `/download`.** It is the same build as the Play app.
+- **One app signing key** signs both: the developer creates it, signs the website APK with it, and uploads it to Play as the app signing key (Play App Signing with your own key, via PEPK) instead of letting Google generate one. The choice is fixed at the first Play release.
+- _Why:_ identical signatures, so people can switch between the website APK and Play without uninstalling, and the website association needs one fingerprint. With a Google-generated Play key, the two copies could not update each other.
+- **Risk:** losing the key means no more website APK updates (Play keeps its own copy for Play updates). Back it up to two places.
+- How-to and the publish script: [ANDROID_APP.md](ANDROID_APP.md).
+
 ### New logo and app icon: the keystone arch (30 Nov 2026)
 
 - **The national Coat of Arms is no longer used** in the logo, app icons or favicon. It was the crest in the old logo and icons. The consent letter does not cover it, and on an app that says it is not official, a national emblem as the icon would suggest the opposite to Google's reviewers.
@@ -119,16 +134,17 @@ Total: about 1.5–2.5 GB. Android Studio and an emulator are not needed; test o
 **Steps:**
 
 1. ~~**Set up the build machine:** JDK 17 and the Android SDK.~~ Done 30 Nov 2026 on the developer's laptop, with the Android project generated in `android/`.
-2. **Create the upload key and build** the signed app with Bubblewrap ([ANDROID_APP.md](ANDROID_APP.md)). Back the key up the same day (below).
-3. **Create the app in Play Console** with that package name, and upload the first build to the internal test track. Play Console then shows the Play App Signing SHA-256 fingerprint.
-4. **Set `ANDROID_PACKAGE_NAME=com.wassaeast.tracker` and `ANDROID_CERT_FINGERPRINTS`** in Coolify, using that fingerprint, and redeploy. Check that `/.well-known/assetlinks.json` now returns the statement and that the app opens without a browser address bar. Until both are set, the file returns 404.
-5. **Recruit at least 12 testers** with Android phones and Google accounts, and start the closed test. Keep at least 12 opted in for 14 days in a row.
-6. **Meanwhile:**
+2. **Create the app signing key and build** the signed app with Bubblewrap ([ANDROID_APP.md](ANDROID_APP.md)). Back the key up the same day (below).
+3. **Publish the website APK** with `scripts/publish-apk.ts` and the key's fingerprint, through a PR.
+4. **Set `ANDROID_PACKAGE_NAME=com.wassaeast.tracker` and `ANDROID_CERT_FINGERPRINTS`** in Coolify, using the key's fingerprint, and restart. Check that `/.well-known/assetlinks.json` now returns the statement and that the app opens without a browser address bar. Until both are set, the file returns 404.
+5. **Create the app in Play Console** with that package name. At the first release, upload your own app signing key (PEPK) instead of using a Google-generated one, then upload the bundle to the internal test track. Check that App integrity shows the same SHA-256 as the website APK.
+6. **Recruit at least 12 testers** with Android phones and Google accounts, and start the closed test. Keep at least 12 opted in for 14 days in a row.
+7. **Meanwhile:**
    - complete the store listing (with who runs the app and where its information comes from), screenshots, content rating, target audience, Data safety form and government-app declaration, answering "not an official government app" and attaching the consent letter ([GOOGLE_PLAY_SUBMISSION_PLAN.md](GOOGLE_PLAY_SUBMISSION_PLAN.md));
    - fix what testers report.
-7. **Apply for production access** after the 14 days, then submit the production release.
+8. **Apply for production access** after the 14 days, then submit the production release.
 
-**The upload key (keystore) must be backed up to at least two places on the day it is created and must never be committed.** Losing it can block app updates.
+**The app signing key (keystore) must be backed up to at least two places on the day it is created and must never be committed.** Losing it can block app updates.
 
 ### Release reliability (done 24 Nov 2026)
 

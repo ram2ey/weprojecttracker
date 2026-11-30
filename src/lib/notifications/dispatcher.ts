@@ -3,6 +3,7 @@ import { getPool } from "@/db";
 import { transaction } from "./service";
 import { eventJoins, matchingFollow, visibleEvent } from "./events";
 import {
+  dailyPushLimit,
   decryptSubscription,
   deliveryOutcome,
   maxAttempts,
@@ -94,6 +95,18 @@ export async function deliverJob(
   if (!pushConfiguration().enabled || !data || job.attempts > maxAttempts) {
     await finish(job, "cancelled");
     return "cancelled";
+  }
+  // Daily limit per device: the update stays in the Updates feed, the phone
+  // just isn't notified again (see dailyPushLimit).
+  const sentToday = await getPool().query<{ count: number }>(
+    `SELECT count(*)::int AS count FROM notification_receipt r
+    JOIN notification_event e ON e.id=r.event_id
+    WHERE r.device_id=$1 AND r.state='sent' AND e.created_at>NOW()-INTERVAL '24 hours'`,
+    [job.device_id],
+  );
+  if (sentToday.rows[0].count >= dailyPushLimit()) {
+    await finish(job, "skipped");
+    return "skipped";
   }
   let result: SendResult | undefined;
   try {

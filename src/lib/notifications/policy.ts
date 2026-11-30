@@ -12,6 +12,16 @@ export const deviceDays = 180;
 export const eventDays = 90;
 export const deliveryHours = 24;
 export const maxAttempts = 6;
+// At most this many phone notifications reach one device for the events of
+// any 24 hours; later ones are skipped but still listed in Updates. Stops a
+// burst of approvals (such as entering the launch projects) from flooding
+// phones, which Android's notification guidance warns against.
+export function dailyPushLimit(
+  env: Record<string, string | undefined> = process.env,
+) {
+  const limit = Number(env.NOTIFICATION_DAILY_LIMIT ?? 3);
+  return Number.isInteger(limit) && limit > 0 ? limit : 3;
+}
 export const hash = (value: string) =>
   createHash("sha256").update(value).digest("hex");
 export const newToken = () => randomBytes(32).toString("base64url");

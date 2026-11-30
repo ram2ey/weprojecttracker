@@ -113,6 +113,10 @@ export function NotificationSettings({
             updates and news. After that, you can untick topics here.
           </p>
         )}
+        <p className="subtle-note">
+          When many updates are published at once, your phone is notified only a
+          few times a day. Every update is still listed in Updates.
+        </p>
       </section>
       <section className="detail-section" aria-labelledby="device-only">
         <h2 id="device-only">Settings stay on this device</h2>
