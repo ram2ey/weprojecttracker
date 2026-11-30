@@ -13,6 +13,7 @@ import {
   useSummary,
 } from "./notification-client";
 import { useEnableAlerts } from "./phone-alerts";
+import { useLeaving } from "@/components/use-leaving";
 import { useAppMode } from "@/components/app-shell";
 import { welcomed, welcomedEvent } from "./app-welcome";
 
@@ -28,6 +29,7 @@ export function NotificationInvite() {
   const [ready, setReady] = useState(false);
   const [closed, setClosed] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [leaving, leave] = useLeaving();
   const { busy, error, run } = useEnableAlerts();
   const heading = useRef<HTMLHeadingElement>(null);
   const dismissed = useSyncExternalStore(
@@ -73,14 +75,15 @@ export function NotificationInvite() {
       </section>
     );
   if (
-    !ready ||
-    closed ||
-    (app && !appWelcomed) ||
-    dismissed ||
-    !consentAnswered ||
-    state !== "off" ||
-    !feed ||
-    pathname.startsWith("/updates")
+    !leaving &&
+    (!ready ||
+      closed ||
+      (app && !appWelcomed) ||
+      dismissed ||
+      !consentAnswered ||
+      state !== "off" ||
+      !feed ||
+      pathname.startsWith("/updates"))
   )
     return null;
   return (
@@ -88,6 +91,7 @@ export function NotificationInvite() {
       className="notify-invite"
       aria-labelledby="notify-invite-title"
       data-notify-invite
+      data-leaving={leaving ? "" : undefined}
     >
       <BellRing aria-hidden="true" className="notify-invite-icon" />
       <div>
@@ -108,7 +112,8 @@ export function NotificationInvite() {
         <Button
           disabled={busy}
           onClick={async () => {
-            if (await run(() => enablePhoneAlerts(feed))) setSuccess(true);
+            if (feed && (await run(() => enablePhoneAlerts(feed))))
+              setSuccess(true);
           }}
         >
           {busy ? "Turning on…" : "Turn on notifications"}
@@ -117,6 +122,7 @@ export function NotificationInvite() {
           variant="outline"
           disabled={busy}
           onClick={() => {
+            leave();
             dismissInvite();
             setClosed(true);
           }}
@@ -130,6 +136,7 @@ export function NotificationInvite() {
         aria-label="Close notification invitation"
         disabled={busy}
         onClick={() => {
+          leave();
           dismissInvite();
           setClosed(true);
         }}

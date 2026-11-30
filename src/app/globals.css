@@ -2084,7 +2084,6 @@ td:first-child {
 }
 .app-tabbar a[aria-current] {
   color: var(--primary);
-  background: #e3efe8;
 }
 .app-tabbar a[aria-current] svg {
   stroke-width: 2.5;
@@ -2317,4 +2316,441 @@ td:first-child {
   border: 1px solid var(--danger);
   border-radius: var(--radius);
   background: #fdf3f3;
+}
+
+/* Motion ----------------------------------------------------------------
+   Short, functional animation: feedback on touch, what moved where, and
+   what is loading. Text-bearing elements only move (translate/scale), never
+   fade, so contrast stays full throughout. Page transitions run only in the
+   Android app; the website keeps instant page changes. Everything stops for
+   people who prefer reduced motion (end of this section). */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-fast: 120ms;
+  --motion: 220ms;
+}
+
+/* Press feedback: a slight dip on touch (website and app). */
+:is(
+  .button,
+  .more-list a,
+  .app-tabbar a,
+  .store-badge,
+  .layout-options button,
+  .project-action,
+  .updates-bell,
+  .public-menu-toggle,
+  .cookie-settings-button
+) {
+  transition:
+    scale var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) ease;
+}
+:is(
+    .button,
+    .store-badge,
+    .layout-options button,
+    .project-action,
+    .updates-bell,
+    .public-menu-toggle
+  ):active:not(:disabled) {
+  scale: 0.96;
+}
+.more-list a:active,
+.cookie-settings-button:active {
+  background-color: var(--muted);
+}
+.app-tabbar a:active svg {
+  scale: 0.88;
+}
+.app-tabbar svg {
+  transition: scale var(--motion-fast) var(--ease-out);
+}
+.project-card {
+  transition: scale var(--motion-fast) var(--ease-out);
+}
+.project-card:has(.project-image-link:active, h2 a:active) {
+  scale: 0.985;
+}
+
+/* App tab bar: one pill glides to the active tab; its icon gives a bounce. */
+.app-tabbar-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px - 3 * 4px) / 4);
+  border-radius: 999px;
+  background: #e3efe8;
+  translate: calc(var(--tab, 0) * (100% + 4px)) 0;
+  transition: translate 280ms var(--ease-out);
+}
+.app-tabbar a {
+  position: relative;
+  z-index: 1;
+}
+.app-tabbar a[aria-current] svg {
+  animation: tab-pop 320ms var(--ease-out);
+}
+@keyframes tab-pop {
+  40% {
+    scale: 1.18;
+  }
+}
+
+/* Saved heart and the bell's unread count pop when they change. */
+.heart-pop {
+  animation: heart-pop 360ms var(--ease-out);
+}
+@keyframes heart-pop {
+  30% {
+    scale: 1.35;
+  }
+  60% {
+    scale: 0.92;
+  }
+}
+.updates-bell-count {
+  animation: badge-pop 300ms var(--ease-out);
+}
+@keyframes badge-pop {
+  from {
+    scale: 0.4;
+  }
+  60% {
+    scale: 1.15;
+  }
+}
+
+/* Photos fade in once loaded (fade-image.tsx). */
+.fade-image {
+  transition: opacity 300ms ease-out;
+}
+.fade-image[data-loading] {
+  opacity: 0;
+}
+.project-image-link,
+.news-photo,
+.photo-gallery a {
+  background-color: var(--muted);
+}
+
+/* Loading placeholders with a gentle shimmer (skeleton.tsx). */
+.skeleton-list {
+  display: grid;
+  gap: 16px;
+}
+.skeleton-card {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--card);
+}
+.skeleton-card .skeleton-line {
+  margin-inline: 16px;
+}
+.skeleton-row {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 60%) 50%,
+      transparent 100%
+    )
+    var(--muted);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.skeleton-photo {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.skeleton-line {
+  height: 14px;
+}
+.skeleton-short {
+  width: 60%;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* Panels slide in, and slide back out after a choice (use-leaving.ts). */
+.cookie-banner {
+  animation: panel-in var(--motion) var(--ease-out);
+}
+.cookie-banner[data-leaving],
+.notify-invite[data-leaving] {
+  animation: panel-out 200ms ease-in forwards;
+  pointer-events: none;
+}
+@keyframes panel-in {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes panel-out {
+  to {
+    translate: 0 110%;
+  }
+}
+
+/* Welcome card rises into place (app-welcome.tsx). */
+.app-welcome {
+  animation: rise 320ms var(--ease-out);
+}
+@keyframes rise {
+  from {
+    translate: 0 24px;
+  }
+}
+
+/* Install dialog: in and out (Radix waits for the closing animation). */
+.install-overlay[data-state="open"] {
+  animation: overlay-in var(--motion) ease-out;
+}
+.install-overlay[data-state="closed"] {
+  animation: overlay-out 180ms ease-in forwards;
+}
+.install-dialog[data-state="open"] {
+  animation: dialog-in var(--motion) var(--ease-out);
+}
+.install-dialog[data-state="closed"] {
+  animation: dialog-out 180ms ease-in forwards;
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dialog-in {
+  from {
+    translate: 0 16px;
+  }
+}
+@keyframes dialog-out {
+  to {
+    translate: 0 16px;
+  }
+}
+@media (max-width: 560px) {
+  .install-dialog[data-state="open"] {
+    animation: panel-in var(--motion) var(--ease-out);
+  }
+  .install-dialog[data-state="closed"] {
+    animation: panel-out 200ms ease-in forwards;
+  }
+}
+
+/* Cookie settings (a native <dialog>): slides in and out. */
+.cookie-dialog {
+  transition:
+    translate var(--motion) var(--ease-out),
+    overlay var(--motion) allow-discrete,
+    display var(--motion) allow-discrete;
+}
+.cookie-dialog:not([open]) {
+  translate: 0 16px;
+}
+@starting-style {
+  .cookie-dialog[open] {
+    translate: 0 16px;
+  }
+}
+.cookie-dialog::backdrop {
+  transition:
+    opacity var(--motion) ease,
+    overlay var(--motion) allow-discrete,
+    display var(--motion) allow-discrete;
+}
+@starting-style {
+  .cookie-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Filter panel, extra photos and FAQ answers open and close smoothly. */
+:root {
+  interpolate-size: allow-keywords;
+}
+:is(.filter-panel, .more-photos, .home-faq details)::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size var(--motion) var(--ease-out),
+    content-visibility var(--motion) allow-discrete;
+}
+:is(.filter-panel, .more-photos, .home-faq details)[open]::details-content {
+  block-size: auto;
+}
+
+/* Status and error messages settle into place as they appear. */
+:is(.form-error, .notice, [role="alert"]) {
+  animation: settle var(--motion) var(--ease-out);
+}
+@keyframes settle {
+  from {
+    translate: 0 -6px;
+  }
+}
+
+/* View transitions -------------------------------------------------------
+   Website: no view transition animates, so page changes stay instant. */
+::view-transition {
+  pointer-events: none;
+}
+html:not([data-app="android"])::view-transition-group(*),
+html:not([data-app="android"])::view-transition-image-pair(*),
+html:not([data-app="android"])::view-transition-old(*),
+html:not([data-app="android"])::view-transition-new(*) {
+  animation: none;
+}
+/* App: the header and tab bar stay still; only the page moves. */
+html[data-app="android"]::view-transition-group(root),
+html[data-app="android"]::view-transition-old(root),
+html[data-app="android"]::view-transition-new(root) {
+  animation: none;
+}
+/* The header and the floating tab bar get their own layers above the moving
+   page, so the page never slides over them. */
+[data-app="android"] .site-header {
+  view-transition-name: app-header;
+}
+[data-app="android"] .app-tabbar {
+  view-transition-name: app-tabbar;
+}
+html[data-app="android"]::view-transition-group(app-header),
+html[data-app="android"]::view-transition-group(app-tabbar) {
+  z-index: 100;
+  animation: none;
+}
+html[data-app="android"]::view-transition-old(app-header),
+html[data-app="android"]::view-transition-old(app-tabbar) {
+  display: none;
+}
+html[data-app="android"]::view-transition-new(app-header),
+html[data-app="android"]::view-transition-new(app-tabbar) {
+  animation: none;
+}
+/* Tabs crossfade (same level), forward slides in from the right, back from
+   the left, and Android's back button gets a quick crossfade. */
+html[data-app="android"]::view-transition-group(.tab-switch),
+html[data-app="android"]::view-transition-group(.nav-forward),
+html[data-app="android"]::view-transition-group(.nav-back),
+html[data-app="android"]::view-transition-group(.page-fade) {
+  animation: none;
+}
+html[data-app="android"]::view-transition-old(.tab-switch),
+html[data-app="android"]::view-transition-old(.page-fade) {
+  animation: 120ms ease-in both vt-fade-out;
+}
+html[data-app="android"]::view-transition-new(.tab-switch),
+html[data-app="android"]::view-transition-new(.page-fade) {
+  animation: 200ms ease-out 60ms both vt-fade-in;
+}
+html[data-app="android"]::view-transition-old(.nav-forward) {
+  --slide: -48px;
+  animation:
+    150ms ease-in both vt-fade-out,
+    320ms var(--ease-out) both vt-slide-out;
+}
+html[data-app="android"]::view-transition-new(.nav-forward) {
+  --slide: 48px;
+  animation:
+    200ms ease-out 100ms both vt-fade-in,
+    320ms var(--ease-out) both vt-slide-in;
+}
+html[data-app="android"]::view-transition-old(.nav-back) {
+  --slide: 48px;
+  animation:
+    150ms ease-in both vt-fade-out,
+    320ms var(--ease-out) both vt-slide-out;
+}
+html[data-app="android"]::view-transition-new(.nav-back) {
+  --slide: -48px;
+  animation:
+    200ms ease-out 100ms both vt-fade-in,
+    320ms var(--ease-out) both vt-slide-in;
+}
+/* A news photo grows into the story page (app only). */
+html[data-app="android"]::view-transition-group(.morph) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-out);
+}
+/* Saved: a removed project fades and shrinks away (website and app). */
+:root::view-transition-old(.card-exit) {
+  animation: 200ms ease-in both card-exit;
+}
+/* Projects: cards crossfade between list and grid (website and app). */
+:root:active-view-transition-type(layout-switch)::view-transition-old(root),
+:root:active-view-transition-type(layout-switch)::view-transition-old(page) {
+  animation: 150ms ease-in both vt-fade-out;
+}
+:root:active-view-transition-type(layout-switch)::view-transition-new(root),
+:root:active-view-transition-type(layout-switch)::view-transition-new(page) {
+  animation: 220ms ease-out both vt-fade-in;
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide-out {
+  to {
+    translate: var(--slide) 0;
+  }
+}
+@keyframes vt-slide-in {
+  from {
+    translate: var(--slide) 0;
+  }
+}
+@keyframes card-exit {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+/* Reduced motion: no movement anywhere; changes are instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

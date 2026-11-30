@@ -50,6 +50,7 @@ export function ProjectResultLink({
       aria-label={label}
       title={label}
       className={className}
+      transitionTypes={["nav-forward"]}
       onNavigate={() => navigation?.remember({ slug, href: resultsHref })}
     >
       {children}
@@ -61,7 +62,7 @@ export function RegisterReturnLink({ slug }: { slug: string }) {
   const origin = useContext(RegisterContext)?.origin;
   const href = origin?.slug === slug ? origin.href : "/projects";
   return (
-    <Link href={href} className="text-link">
+    <Link href={href} className="text-link" transitionTypes={["nav-back"]}>
       ←{" "}
       {href === "/projects"
         ? "All projects"
