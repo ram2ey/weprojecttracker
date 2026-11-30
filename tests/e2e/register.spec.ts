@@ -3315,7 +3315,7 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
   const manifest = await manifestResponse.json();
   expect(manifest).toMatchObject({
     id: "/",
-    name: "Wassa East Projects",
+    name: "Wassa East Project Tracker",
     short_name: "Wassa East",
     start_url: "/",
     scope: "/",
@@ -3352,7 +3352,10 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
   ).toEqual([]);
   await cdp.detach();
   await expect(page.locator("footer")).toContainText(
-    `© ${new Date().getUTCFullYear()} Wassa East Constituency`,
+    `© ${new Date().getUTCFullYear()} Ramsey Kwabena Asmah`,
+  );
+  await expect(page.locator("footer")).toContainText(
+    "It is not an official app of the Government of Ghana or of the Office of the Member of Parliament for Wassa East Constituency.",
   );
   for (const path of [
     "/projects",
@@ -3367,7 +3370,7 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
     await page.goto(path);
     await expect(page.locator("footer")).toHaveCount(1);
     await expect(page.locator("footer")).toContainText(
-      `© ${new Date().getUTCFullYear()} Wassa East Constituency`,
+      `© ${new Date().getUTCFullYear()} Ramsey Kwabena Asmah`,
     );
   }
   await page.goto("/");
@@ -3984,7 +3987,7 @@ test("a failed page load shows the offline page, which reloads when back online"
         return stored;
       }),
     )
-    .toEqual({ "wassa-offline-v1": ["/brand/icon-192.png", "/offline.html"] });
+    .toEqual({ "wassa-offline-v2": ["/brand/icon-192.png", "/offline.html"] });
   await page.reload(); // Let the worker control the page.
   const blocked: string[] = [];
   page.on("console", (message) => {

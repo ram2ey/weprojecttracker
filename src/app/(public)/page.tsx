@@ -13,11 +13,15 @@ import { HeroPhotos } from "@/components/hero-photos";
 import { HomeNews } from "@/components/homepage-sections";
 import { FaqSection } from "@/components/faq-section";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "Wassa East Project Tracker",
-  "Meet Wassa East and explore the progress of projects in its communities.",
-  "/",
-);
+export const metadata = {
+  ...pageMetadata(
+    "Wassa East Project Tracker",
+    "Meet Wassa East and explore the progress of projects in its communities.",
+    "/",
+  ),
+  // The page title is the app name, so skip the "| app name" template suffix.
+  title: { absolute: "Wassa East Project Tracker" },
+};
 const categoryIcons: Record<string, LucideIcon> = {
   "category-education": GraduationCap,
   "category-health": HeartPulse,

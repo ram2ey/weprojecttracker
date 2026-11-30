@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Wassa East Projects",
+    name: "Wassa East Project Tracker",
     short_name: "Wassa East",
     description:
       "Follow public projects and news across Wassa East Constituency. Internet connection required.",

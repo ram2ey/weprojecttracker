@@ -607,6 +607,19 @@ fieldset:disabled select {
 }
 .install-dialog .button { margin: 8px 8px 0 0; }
 .footer-copyright { margin-top: 32px; margin-bottom: 0; }
+.footer-copyright p {
+  margin: 0;
+}
+/* Links inside running text are underlined, not marked by colour alone. */
+.inline-link {
+  text-decoration: underline;
+}
+.footer-copyright .footer-independence {
+  margin-top: 8px;
+  max-width: 72ch;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
 .more-news ul { list-style: none; padding: 0; }
 .more-news li { padding-block: 12px; border-bottom: 1px solid var(--border); }
 .more-news time { display: block; color: var(--muted-foreground); font-size: 0.875rem; }
