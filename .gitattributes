@@ -1,3 +1,5 @@
 # Bubblewrap checks android/twa-manifest.json against a SHA-1 of its exact bytes
 # (android/manifest-checksum.txt), so keep its line endings fixed.
 android/twa-manifest.json text eol=lf
+# Published APKs: scripts/publish-apk.ts records their exact SHA-256.
+*.apk binary

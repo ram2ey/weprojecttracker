@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { Button } from "@/components/ui/button";
+import { androidApk, apkPagePath } from "@/lib/android-apk";
 
 type InstallPrompt = Event & {
   prompt(): Promise<void>;
@@ -163,6 +165,19 @@ export function InstallTracker({
               Chrome on Android or Safari on iPhone.
             </p>
           ) : null}
+          {state !== "iphone" && state !== "installed" && androidApk() && (
+            <p>
+              Prefer the full Android app?{" "}
+              <Link
+                className="inline-link"
+                href={apkPagePath}
+                onClick={() => setOpen(false)}
+              >
+                Download it for Android
+              </Link>
+              .
+            </p>
+          )}
           {busy && <p role="status">Follow the browser’s install prompt…</p>}
           {message && <p role="status">{message}</p>}
           <Dialog.Close asChild>

@@ -5,11 +5,11 @@
   "launcherName": "Wassa East",
   "display": "standalone",
   "themeColor": "#006B3F",
-  "themeColorDark": "#000000",
-  "navigationColor": "#000000",
-  "navigationColorDark": "#000000",
-  "navigationDividerColor": "#000000",
-  "navigationDividerColorDark": "#000000",
+  "themeColorDark": "#006B3F",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#FFFFFF",
+  "navigationDividerColor": "#D6DED8",
+  "navigationDividerColorDark": "#D6DED8",
   "backgroundColor": "#F5F6F7",
   "enableNotifications": true,
   "startUrl": "/news?app=android",
@@ -19,7 +19,7 @@
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
-    "alias": "upload"
+    "alias": "wassa-east"
   },
   "appVersionName": "1",
   "appVersionCode": 1,
