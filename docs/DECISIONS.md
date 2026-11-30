@@ -14,6 +14,14 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### New logo and app icon: the keystone arch (30 Nov 2026)
+
+- **The national Coat of Arms is no longer used** in the logo, app icons or favicon. It was the crest in the old logo and icons. The consent letter does not cover it, and on an app that says it is not official, a national emblem as the icon would suggest the opposite to Google's reviewers.
+- **The new mark:** an arch whose keystone is still being set. It stands for built work that is nearly done, with no national or government symbol. The arch is green #006B3F and the keystone red #CE1126. The shapes are in `src/lib/brand-mark.ts`, the single source for both the header logo and the icons.
+- **Header logo:** the mark beside the wordmark **WASSA EAST / PROJECT TRACKER**, set as live text in Creato Display, so it is sharp at any size and its accessible name is "Wassa East Project Tracker". The "Staff workspace" label remains for staff pages. `public/brand/wassa-east-logo.png` is removed.
+- **Icons:** `npx tsx scripts/generate-app-icons.ts` writes the 192/512, maskable, monochrome (white on transparent, for Android notifications) and Apple touch icons and `src/app/favicon.ico`. The Android project was regenerated from them.
+- _Why:_ chosen from three concepts (progress pin, rising W, keystone arch) as the most distinctive, legible at 16 px, and suited to infrastructure projects.
+
 ### Independent developer, consent letter, package and name (30 Nov 2026)
 
 The Office of the Member of Parliament for Wassa East Constituency has given a written consent letter ("Letter of consent for the publication of a constituency project tracking application"). It replaces the earlier plan in [PHASE_0_DECISIONS.md](PHASE_0_DECISIONS.md) for an office-owned publisher and Play account.
@@ -84,7 +92,7 @@ The Office of the Member of Parliament for Wassa East Constituency has given a w
 
 ### Android app, step 2: build and submit
 
-Package `com.wassaeast.tracker` on a personal Play account named ram2ey (decided 30 Nov 2026, above). The build will be done on the office's other laptop, which already builds Android apps, so some tools may be installed there already.
+Package `com.wassaeast.tracker` on a personal Play account named ram2ey (decided 30 Nov 2026, above). The build is set up on the developer's laptop (30 Nov 2026): the Android project is in `android/` and an unsigned test build succeeds. How it was set up is in [ANDROID_APP.md](ANDROID_APP.md).
 
 **Before starting (the account holder):**
 
@@ -110,8 +118,8 @@ Total: about 1.5–2.5 GB. Android Studio and an emulator are not needed; test o
 
 **Steps:**
 
-1. **Set up the build machine:** JDK 17 and the Android SDK (Bubblewrap can install both).
-2. **Build** the app with Bubblewrap, using the settings in [ANDROID_APP.md](ANDROID_APP.md). This creates the upload key; back it up the same day (below).
+1. ~~**Set up the build machine:** JDK 17 and the Android SDK.~~ Done 30 Nov 2026 on the developer's laptop, with the Android project generated in `android/`.
+2. **Create the upload key and build** the signed app with Bubblewrap ([ANDROID_APP.md](ANDROID_APP.md)). Back the key up the same day (below).
 3. **Create the app in Play Console** with that package name, and upload the first build to the internal test track. Play Console then shows the Play App Signing SHA-256 fingerprint.
 4. **Set `ANDROID_PACKAGE_NAME=com.wassaeast.tracker` and `ANDROID_CERT_FINGERPRINTS`** in Coolify, using that fingerprint, and redeploy. Check that `/.well-known/assetlinks.json` now returns the statement and that the app opens without a browser address bar. Until both are set, the file returns 404.
 5. **Recruit at least 12 testers** with Android phones and Google accounts, and start the closed test. Keep at least 12 opted in for 14 days in a row.

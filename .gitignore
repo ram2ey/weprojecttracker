@@ -18,3 +18,15 @@ backups/
 /WASSA EAST CONSTITUENCY.pdf
 .next-test/
 /public/icons/
+
+# Android signing: the upload key and its passwords never go in the repo.
+*.jks
+*.keystore
+keystore.properties
+# Android build output (rebuilt by `bubblewrap build`).
+android/**/build/
+android/.gradle/
+android/local.properties
+android/*.apk
+android/*.aab
+android/*.idsig

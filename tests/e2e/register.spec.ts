@@ -469,7 +469,7 @@ test("public navigation stays available on phones and supports dismissal, focus 
     await expect(nav).toBeHidden();
     await toggle.click();
     await header
-      .getByRole("link", { name: "Wassa East Constituency Project tracker" })
+      .getByRole("link", { name: "Wassa East Project Tracker", exact: true })
       .click();
     await expect(page).toHaveURL(origin + "/");
     await expect(nav).toBeHidden();
@@ -3987,7 +3987,7 @@ test("a failed page load shows the offline page, which reloads when back online"
         return stored;
       }),
     )
-    .toEqual({ "wassa-offline-v2": ["/brand/icon-192.png", "/offline.html"] });
+    .toEqual({ "wassa-offline-v3": ["/brand/icon-192.png", "/offline.html"] });
   await page.reload(); // Let the worker control the page.
   const blocked: string[] = [];
   page.on("console", (message) => {

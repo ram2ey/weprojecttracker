@@ -1,7 +1,7 @@
 // Notifications and a small offline page. No project or news content is ever
 // cached: pages always come from the network, and only a failed page load is
 // answered with the stored offline page (which offers Retry).
-const OFFLINE_CACHE = "wassa-offline-v2";
+const OFFLINE_CACHE = "wassa-offline-v3";
 const OFFLINE_URL = "/offline.html";
 self.addEventListener("install", (event) =>
   event.waitUntil(

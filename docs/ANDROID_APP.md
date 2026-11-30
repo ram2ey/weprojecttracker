@@ -32,9 +32,31 @@ Use [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) with the live m
 - Package name: `com.wassaeast.tracker`, the same as `ANDROID_PACKAGE_NAME`
 - App name: `Wassa East Project Tracker`; launcher name: `Wassa East` (both come from the manifest)
 - `enableNotifications: true`, so web push is shown as the app's notifications (Android 13+ asks permission on the first "Turn on notifications" tap)
-- A white-on-transparent monochrome icon for the status bar (`monochromeIconUrl`); this does not exist yet
+- A white-on-transparent monochrome icon for the status bar: `monochromeIconUrl` points at `/brand/icon-monochrome-512.png`, also listed in the web manifest with `purpose: "monochrome"`. Without it, Bubblewrap would make the notification icon from the main icon, which shows as a white square.
 - Target the current Play target SDK (API 36 when checked in November 2026)
+- `minSdkVersion: 24` (Android 7.0). Bubblewrap's default of 21 fails the build, because its browser helper library needs 24.
+- Signing key: `./android.keystore` (inside `android/`, ignored by Git), alias `upload`
 
-Keep the generated Android project in the repository, but **never** commit the keystore or its passwords: add `*.jks`, `*.keystore` and `keystore.properties` to `.gitignore` before generating the key, and store the key and passwords in the password manager.
+The project lives in `android/`. Its settings are in `android/twa-manifest.json`; everything else there is generated from that file. After changing it, regenerate with `bubblewrap update --skipVersionUpgrade` (or plain `bubblewrap update` to raise the version for a new upload), run from `android/`. Bubblewrap downloads the icons from the live site, so deploy icon changes first. `.gitattributes` keeps `twa-manifest.json` in LF line endings, because `manifest-checksum.txt` is a SHA-1 of its exact bytes and Bubblewrap asks to regenerate when they differ.
+
+Keep the generated Android project in the repository, but **never** commit the keystore or its passwords. `.gitignore` already excludes `*.jks`, `*.keystore`, `keystore.properties` and the build output. Store the key and passwords in the password manager.
+
+### Build machine setup (done 30 Nov 2026, Windows)
+
+- Java 17 (Temurin) and the Android SDK from Android Studio (`%LOCALAPPDATA%\Android\Sdk`, with platform 36 and build tools 36.1.0, the version Bubblewrap 1.28 uses) were already installed.
+- `npm install -g @bubblewrap/cli` (1.28.0).
+- `~/.bubblewrap/config.json` points `jdkPath` and `androidSdkPath` at those, using forward slashes.
+- Bubblewrap only accepts an SDK folder that has `tools` or `bin` at its top level; Android Studio's SDK keeps them in `cmdline-tools\latest\bin`. A directory junction `Sdk\bin` → `Sdk\cmdline-tools\latest\bin` satisfies the check. Bubblewrap only runs the SDK manager when build tools 36.1.0 are missing.
+- If `bubblewrap build` says `'gradlew.bat' is not recognized`, the shell has `NoDefaultCurrentDirectoryInExePath` set; clear it for that command.
+
+### Upload key and signed build
+
+From `android/`, the key holder runs in their own terminal (keytool asks for the password; generate it in the password manager):
+
+```text
+keytool -genkeypair -v -keystore android.keystore -alias upload -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Back up `android.keystore` and its password to two places the same day. Then `bubblewrap build` asks for the keystore and key passwords (the same password for this key type) and writes `app-release-bundle.aab`, the file to upload to Play, and `app-release-signed.apk` for sideloading. `keytool -list -v -keystore android.keystore -alias upload` shows the upload key's SHA-256 fingerprint.
 
 Test on a phone installed from Play's internal testing track, not only a locally signed APK, because the Play App Signing fingerprint differs from the upload key.

@@ -1,0 +1,3 @@
+# Bubblewrap checks android/twa-manifest.json against a SHA-1 of its exact bytes
+# (android/manifest-checksum.txt), so keep its line endings fixed.
+android/twa-manifest.json text eol=lf
