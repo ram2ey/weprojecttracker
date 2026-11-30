@@ -87,7 +87,10 @@ export function FavouriteProjects() {
       )}
       {!loading && !failed && !projects.length && (
         <div className="empty-state">
-          <h2>No favourites yet</h2>
+          <h2>
+            <span className="web-only">No favourites yet</span>
+            <span className="app-only">Nothing saved yet</span>
+          </h2>
           <p>Select the heart on a project to save it here.</p>
           <Link className="button button-outline" href="/projects">
             Browse projects

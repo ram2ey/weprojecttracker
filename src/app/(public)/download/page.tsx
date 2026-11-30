@@ -15,10 +15,6 @@ export default function DownloadPage() {
   // No published APK yet: the page and every link to it stay hidden.
   if (!apk) notFound();
   const google = storeListing("google", process.env.GOOGLE_PLAY_URL);
-  const updated = new Date(apk.publishedAt + "T00:00:00Z").toLocaleDateString(
-    "en-GB",
-    { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" },
-  );
   return (
     <div className="container section narrow download-page">
       <h1>Download the Android app</h1>
@@ -72,31 +68,6 @@ export default function DownloadPage() {
           is needed only when the app itself changes; this page always has the
           latest version, and installing it over the old one keeps the app on
           your phone.
-        </p>
-      </section>
-
-      <section className="detail-section">
-        <h2>File details</h2>
-        <dl className="download-details">
-          <dt>Version</dt>
-          <dd>
-            {apk.versionName} (build {apk.versionCode}), {updated}
-          </dd>
-          <dt>Size</dt>
-          <dd>{apkSize(apk.bytes)}</dd>
-          <dt>SHA-256 of the file</dt>
-          <dd>
-            <code>{apk.sha256}</code>
-          </dd>
-          <dt>Signing certificate (SHA-256)</dt>
-          <dd>
-            <code>{apk.signerSha256}</code>
-          </dd>
-        </dl>
-        <p className="subtle-note">
-          Android checks the signature when you install. Every version
-          {google ? ", here and on Google Play," : ""} is signed with this same
-          certificate.
         </p>
       </section>
     </div>

@@ -959,30 +959,6 @@ footer :is(a, button) {
   padding-left: 1.5rem;
   list-style: decimal;
 }
-.download-details {
-  display: grid;
-  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
-  gap: 8px 16px;
-  margin: 0;
-}
-.download-details dt {
-  font-weight: 600;
-}
-.download-details dd {
-  margin: 0;
-}
-.download-details code {
-  overflow-wrap: anywhere;
-  font-size: 0.875rem;
-}
-@media (max-width: 600px) {
-  .download-details {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .download-details dd {
-    margin-bottom: 8px;
-  }
-}
 @media (max-width: 800px) {
   .home-news-grid { grid-template-columns: 1fr; }
 }
@@ -2039,6 +2015,12 @@ td:first-child {
    app. Both chromes are rendered; CSS picks one so nothing flashes. */
 :root {
   --app-tabbar-height: 64px;
+  /* The tab bar floats this far above the bottom edge; pages and bottom
+     panels keep clear of the bar and the gap on both sides of it. */
+  --app-tabbar-gap: 12px;
+  --app-tabbar-space: calc(
+    var(--app-tabbar-height) + 2 * var(--app-tabbar-gap)
+  );
 }
 .app-only {
   display: none;
@@ -2049,7 +2031,7 @@ td:first-child {
   display: none !important;
 }
 [data-app="android"] body {
-  padding-bottom: calc(var(--app-tabbar-height) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--app-tabbar-space) + env(safe-area-inset-bottom));
 }
 [data-app="android"] .header-inner {
   min-height: 64px;
@@ -2064,16 +2046,22 @@ td:first-child {
 [data-app="android"] .updates-bell {
   margin-left: auto;
 }
+/* A floating pill above the bottom edge, like native Android apps. */
 [data-app="android"] .app-tabbar {
   position: fixed;
   z-index: 40;
-  inset: auto 0 0;
+  right: max(16px, calc((100% - 480px) / 2));
+  bottom: calc(var(--app-tabbar-gap) + env(safe-area-inset-bottom));
+  left: max(16px, calc((100% - 480px) / 2));
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding-bottom: env(safe-area-inset-bottom);
-  border-top: 1px solid var(--border);
+  gap: 4px;
+  height: var(--app-tabbar-height);
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   background: var(--card);
-  box-shadow: 0 -2px 12px rgb(0 0 0 / 6%);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 12%);
 }
 .app-tabbar a {
   display: flex;
@@ -2081,8 +2069,9 @@ td:first-child {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  min-height: var(--app-tabbar-height);
-  padding: 6px 4px;
+  min-height: 0;
+  padding: 4px;
+  border-radius: 999px;
   color: var(--muted-foreground);
   font-size: 0.75rem;
   font-weight: 600;
@@ -2095,22 +2084,108 @@ td:first-child {
 }
 .app-tabbar a[aria-current] {
   color: var(--primary);
+  background: #e3efe8;
 }
 .app-tabbar a[aria-current] svg {
   stroke-width: 2.5;
 }
 .app-tabbar a:focus-visible {
   outline: 3px solid var(--primary);
-  outline-offset: -3px;
+  outline-offset: -1px;
+}
+/* App mode looks like a native app rather than the website: a plain app
+   bar instead of the flag stripe, app-sized page titles and spacing, no
+   tap flash, and no text selection on controls. The website is unchanged. */
+[data-app="android"] {
+  -webkit-tap-highlight-color: transparent;
+}
+[data-app="android"] .site-header {
+  border-bottom: 1px solid var(--border);
+  /* The build's CSS optimiser drops a plain border-image: none here. */
+  border-image-source: none;
+}
+[data-app="android"] main .section {
+  padding-block: 20px 32px;
+}
+[data-app="android"] main h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+}
+[data-app="android"] .site-header,
+[data-app="android"] .app-tabbar,
+[data-app="android"] button,
+[data-app="android"] .button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* App-only wording (for example "Saved" instead of "Favourites"). */
+[data-app="android"] span.app-only {
+  display: inline;
+}
+/* First-run welcome card in the Android app (app-welcome.tsx): a full
+   screen, like a native app's first launch, above every other panel. */
+.app-welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: var(--background);
+}
+.app-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 24px
+    max(24px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.app-welcome h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+.app-welcome p {
+  margin: 0;
+}
+.app-welcome-mark {
+  width: 88px;
+  height: auto;
+}
+.app-welcome-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+.app-welcome-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary);
+}
+.app-welcome-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.app-welcome-actions .button {
+  width: 100%;
 }
 /* Bottom panels sit above the tab bar. */
 [data-app="android"] .cookie-banner,
 [data-app="android"] .notify-invite {
-  bottom: calc(var(--app-tabbar-height) + env(safe-area-inset-bottom));
+  bottom: calc(var(--app-tabbar-space) + env(safe-area-inset-bottom));
 }
 [data-app="android"] html {
   scroll-padding-bottom: calc(
-    var(--consent-banner-height, 0px) + var(--app-tabbar-height)
+    var(--consent-banner-height, 0px) + var(--app-tabbar-space)
   );
 }
 

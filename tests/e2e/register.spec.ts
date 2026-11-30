@@ -3791,6 +3791,26 @@ test("the Android app view swaps the website menu for a tab bar, in its own tab 
   await page.goto("/?app=android");
   // The app has no homepage: it opens on News.
   await expect(page).toHaveURL(origin + "/news");
+  // First launch: a full-screen welcome card asks about notifications once.
+  const welcome = page.getByRole("dialog", {
+    name: "Welcome to Wassa East Project Tracker",
+  });
+  await expect(welcome).toBeVisible();
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .include("[role=dialog]")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await welcome
+    .getByRole("button", { name: /^(Not now|Get started)$/ })
+    .click();
+  await expect(welcome).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "App" })).toBeVisible();
+  await expect(welcome).toHaveCount(0);
   const tabs = page.getByRole("navigation", { name: "App", exact: true });
   await expect(tabs).toBeVisible();
   await expect(

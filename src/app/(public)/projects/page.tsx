@@ -73,6 +73,7 @@ export default async function Register({
           Search projects
           <input
             name="q"
+            enterKeyHint="search"
             maxLength={200}
             defaultValue={filters.q}
             placeholder="Project title or community"
