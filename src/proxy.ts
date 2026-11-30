@@ -21,6 +21,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     // .well-known/assetlinks.json must reach Google's verifier as plain JSON.
-    "/((?!api(?:/|$)|_next/|brand/|\\.well-known/|(?:notification-)?sw\\.js$|offline\\.html$|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
+    // downloads/ holds the APK, which is cached as a static file.
+    "/((?!api(?:/|$)|_next/|brand/|downloads/|\\.well-known/|(?:notification-)?sw\\.js$|offline\\.html$|favicon\\.ico$|robots\\.txt$|sitemap\\.xml$).*)",
   ],
 };

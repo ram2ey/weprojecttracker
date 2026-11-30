@@ -27,11 +27,11 @@ def twaManifest = [
     name: 'Wassa East Project Tracker', // The application name.
     launcherName: 'Wassa East', // The name shown on the Android Launcher.
     themeColor: '#006B3F', // The color used for the status bar.
-    themeColorDark: '#000000', // The color used for the dark status bar.
-    navigationColor: '#000000', // The color used for the navigation bar.
-    navigationColorDark: '#000000', // The color used for the dark navbar.
-    navigationDividerColor: '#000000', // The navbar divider color.
-    navigationDividerColorDark: '#000000', // The dark navbar divider color.
+    themeColorDark: '#006B3F', // The color used for the dark status bar.
+    navigationColor: '#FFFFFF', // The color used for the navigation bar.
+    navigationColorDark: '#FFFFFF', // The color used for the dark navbar.
+    navigationDividerColor: '#D6DED8', // The navbar divider color.
+    navigationDividerColorDark: '#D6DED8', // The dark navbar divider color.
     backgroundColor: '#F5F6F7', // The color used for the splash screen background.
     enableNotifications: true, // Set to true to enable notification delegation.
     // Every shortcut must include the following fields:

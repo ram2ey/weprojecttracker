@@ -54,6 +54,23 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Android APK downloads, the only files in public/downloads/
+        // (scripts/publish-apk.ts). Each version has its own file name and is
+        // never changed once published.
+        source: "/downloads/:path*",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "application/vnd.android.package-archive",
+          },
+          { key: "Content-Disposition", value: "attachment" },
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },

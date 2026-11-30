@@ -5,6 +5,7 @@ import { contentRecord, contentRevision, newsStory } from "@/db/schema";
 import { isNotNull } from "drizzle-orm";
 import { livePublication } from "@/lib/content/public";
 import { siteUrl } from "@/lib/site";
+import { androidApk, apkPagePath } from "@/lib/android-apk";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const records = await getDb()
@@ -31,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: siteUrl() + "/contact" },
     { url: siteUrl() + "/faq" },
     { url: siteUrl() + "/privacy" },
+    ...(androidApk() ? [{ url: siteUrl() + apkPagePath }] : []),
     ...stories.map((story) => ({
       url: siteUrl() + "/news/" + story.id,
       lastModified: story.date!,

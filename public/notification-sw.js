@@ -93,6 +93,9 @@ self.addEventListener("push", (event) =>
       await self.registration.showNotification(payload.title.slice(0, 100), {
         body: payload.body.slice(0, 200),
         icon: "/brand/icon-192.png",
+        // Status-bar icon in Chrome on Android (white shape on transparent).
+        // The Android app uses its own ic_notification_icon instead.
+        badge: "/brand/badge-96.png",
         tag:
           typeof payload.tag === "string"
             ? payload.tag.slice(0, 100)

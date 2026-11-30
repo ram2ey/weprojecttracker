@@ -952,6 +952,37 @@ footer :is(a, button) {
   line-height: 1.15;
 }
 .store-badge small { display: block; font-size: 0.7rem; }
+/* Android APK download page */
+.download-steps {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.5rem;
+  list-style: decimal;
+}
+.download-details {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 0;
+}
+.download-details dt {
+  font-weight: 600;
+}
+.download-details dd {
+  margin: 0;
+}
+.download-details code {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+@media (max-width: 600px) {
+  .download-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .download-details dd {
+    margin-bottom: 8px;
+  }
+}
 @media (max-width: 800px) {
   .home-news-grid { grid-template-columns: 1fr; }
 }

@@ -1,9 +1,10 @@
-import { Play, Smartphone } from "lucide-react";
+import { Download, Play, Smartphone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { publishedNews } from "@/lib/news/service";
 import { isDesignPreview } from "@/lib/env";
 import { storeListing } from "@/lib/store-listing";
+import { androidApk, apkPagePath } from "@/lib/android-apk";
 import { sampleStories } from "@/lib/news/samples";
 
 export async function HomeNews() {
@@ -92,6 +93,8 @@ export function NewsGrid({
 export function AppDownloads() {
   const google = storeListing("google", process.env.GOOGLE_PLAY_URL);
   const apple = storeListing("apple", process.env.APP_STORE_URL);
+  const apk = androidApk();
+  const android = Boolean(google || apk);
   const GoogleBadge = google ? "a" : "span",
     AppleBadge = apple ? "a" : "span";
   return (
@@ -102,9 +105,9 @@ export function AppDownloads() {
             Download the Wassa East Project Tracker app
           </h2>
           <p>
-            {google && apple
+            {android && apple
               ? "Available for Android and iOS."
-              : google
+              : android
                 ? "Available for Android. iOS coming soon."
                 : apple
                   ? "Available for iOS. Android coming soon."
@@ -118,6 +121,14 @@ export function AppDownloads() {
               <small>Get it on</small>Google Play
             </span>
           </GoogleBadge>
+          {apk && (
+            <Link className="store-badge" href={apkPagePath}>
+              <Download aria-hidden="true" />
+              <span>
+                <small>Download the</small>Android APK
+              </span>
+            </Link>
+          )}
           <AppleBadge className="store-badge" href={apple}>
             <Smartphone aria-hidden="true" />
             <span>

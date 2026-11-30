@@ -35,27 +35,27 @@ export default async function Privacy() {
           sent to us.
         </p>
         <p>
-          If you turn on notifications, your browser asks for permission first.
-          An essential cookie then identifies this browser installation. The
-          server stores a hash of its random token, the topics you receive (all
-          categories and news unless you untick some), delivery records and
-          encrypted browser subscription details. Approved updates are sent
-          through your browser provider’s push service, which processes delivery
-          information under its own terms. No public account or cross-device
-          tracking is required, and subscription details are not used for
-          analytics or advertising. These settings expire after 180 days; update
-          history is retained for up to 90 days and removed during scheduled
-          cleanup.
+          If you turn on notifications, your browser (or, in the Android app,
+          your phone) asks for permission first. An essential cookie then
+          identifies this browser installation. The server stores a hash of its
+          random token, the topics you receive (all categories and news unless
+          you untick some), delivery records and encrypted browser subscription
+          details. Approved updates are sent through your browser provider’s
+          push service, which processes delivery information under its own
+          terms. No public account or cross-device tracking is required, and
+          subscription details are not used for analytics or advertising. These
+          settings expire after 180 days; update history is retained for up to
+          90 days and removed during scheduled cleanup.
         </p>
         <p>
           You can turn notifications off in Notification settings or block them
-          in your browser settings. Clearing site data removes this browser’s
-          access to its saved settings, but does not immediately delete server
-          records; those expire as described above. Delete notification data in
-          Notification settings removes the device’s topics, delivery records
-          and push subscription from the service and this browser’s read
-          history. Private recovery copies may retain previous records until
-          those copies expire.
+          in your browser settings, or for the Android app in your phone’s app
+          settings. Clearing site data removes this browser’s access to its
+          saved settings, but does not immediately delete server records; those
+          expire as described above. Delete notification data in Notification
+          settings removes the device’s topics, delivery records and push
+          subscription from the service and this browser’s read history. Private
+          recovery copies may retain previous records until those copies expire.
         </p>
       </section>
       <section className="detail-section">
