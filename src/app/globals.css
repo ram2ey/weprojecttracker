@@ -610,6 +610,10 @@ fieldset:disabled select {
 .footer-copyright p {
   margin: 0;
 }
+/* Links inside running text are underlined, not marked by colour alone. */
+.inline-link {
+  text-decoration: underline;
+}
 .footer-copyright .footer-independence {
   margin-top: 8px;
   max-width: 72ch;

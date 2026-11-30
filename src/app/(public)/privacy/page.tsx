@@ -64,7 +64,11 @@ export default async function Privacy() {
           This website and the Wassa East Project Tracker Android app are
           independently developed, owned and run by {developerName}, who is
           responsible for how information is handled through this service.
-          Contact: <a href={developerMailto}>{developerEmail}</a>.
+          Contact:{" "}
+          <a className="inline-link" href={developerMailto}>
+            {developerEmail}
+          </a>
+          .
         </p>
         <p>
           The Office of the Member of Parliament for Wassa East Constituency has
@@ -243,11 +247,13 @@ export default async function Privacy() {
         <h2>Questions and requests</h2>
         <p>
           Email {developerName} at{" "}
-          <a href={developerMailto}>{developerEmail}</a> to ask about your
-          information, request access, correction or deletion, or raise a
-          privacy concern. Deletion requests are considered alongside any
-          information that must be kept for security or legitimate operational
-          needs.
+          <a className="inline-link" href={developerMailto}>
+            {developerEmail}
+          </a>{" "}
+          to ask about your information, request access, correction or deletion,
+          or raise a privacy concern. Deletion requests are considered alongside
+          any information that must be kept for security or legitimate
+          operational needs.
         </p>
         <p>
           For questions about a project itself, or about information you shared
