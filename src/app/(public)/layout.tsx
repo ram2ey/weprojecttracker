@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { OfflineSupport } from "@/components/offline-support";
 import { CookieConsent } from "@/components/cookie-consent";
 import { NotificationInvite } from "@/components/notifications/notification-invite";
+import { AppWelcome } from "@/components/notifications/app-welcome";
 import { AppDownloads } from "@/components/homepage-sections";
 import { AppTabBar } from "@/components/app-shell";
 import { androidPackage, appModeScript } from "@/lib/app-mode";
@@ -33,6 +34,7 @@ export default async function PublicLayout({
       <AppTabBar />
       <CookieConsent />
       <NotificationInvite />
+      <AppWelcome />
     </>
   );
 }

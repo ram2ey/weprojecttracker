@@ -13,6 +13,8 @@ import {
   useSummary,
 } from "./notification-client";
 import { useEnableAlerts } from "./phone-alerts";
+import { useAppMode } from "@/components/app-shell";
+import { welcomed, welcomedEvent } from "./app-welcome";
 
 const noSubscription = () => () => {};
 
@@ -32,6 +34,16 @@ export function NotificationInvite() {
     noSubscription,
     inviteDismissed,
     () => true,
+  );
+  // In the Android app the first-run welcome card asks first.
+  const app = useAppMode();
+  const appWelcomed = useSyncExternalStore(
+    (update) => {
+      window.addEventListener(welcomedEvent, update);
+      return () => window.removeEventListener(welcomedEvent, update);
+    },
+    welcomed,
+    () => false,
   );
   // Wait until the visitor has answered the cookie banner so panels never stack.
   const consentAnswered = useSyncExternalStore(
@@ -63,6 +75,7 @@ export function NotificationInvite() {
   if (
     !ready ||
     closed ||
+    (app && !appWelcomed) ||
     dismissed ||
     !consentAnswered ||
     state !== "off" ||

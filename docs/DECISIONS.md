@@ -14,6 +14,12 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### Android app: welcome card and a native look (30 Nov 2026)
+
+- **First launch shows a full-screen welcome card** in the app (never on the website): what the app is for, then **Turn on notifications**, which brings up Android's Allow dialog, or **Not now**. It appears once per phone; the smaller notification invite waits until it has been answered. If notifications are already on, or blocked, the card offers only **Get started**.
+  - _Why:_ testing on a phone, the Android permission dialog never appeared unless the user found the bell. Asking in context with an explanation is Android's and Google's recommended pattern, rather than showing the system dialog unexplained at launch.
+- **App mode drops website styling:** a floating, rounded tab bar (like native Android apps), a plain app bar instead of the flag stripe, smaller page titles and spacing, no tap flash, no text selection on controls, and app wording ("Saved", "on this phone" instead of "Favourites", "in this browser"). The website is unchanged.
+
 ### Notifications: daily limit per phone (30 Nov 2026)
 
 - **Each phone gets at most three notifications for any 24 hours of updates** (`NOTIFICATION_DAILY_LIMIT`, default 3). Further updates are not pushed but still appear in Updates and the bell's count.
