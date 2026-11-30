@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { ViewTransition } from "react";
+import { FadeImage } from "@/components/fade-image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicStory, moreNews } from "@/lib/news/service";
@@ -38,7 +39,11 @@ export default async function NewsPage({ params }: Props) {
       <Link className="text-link web-only" href="/#news-title">
         Back to News &amp; Features
       </Link>
-      <Link className="text-link app-only" href="/news">
+      <Link
+        className="text-link app-only"
+        href="/news"
+        transitionTypes={["nav-back"]}
+      >
         All News &amp; Features
       </Link>
       <div className="story-meta">
@@ -57,20 +62,31 @@ export default async function NewsPage({ params }: Props) {
       <h1>{story.title}</h1>
       {story.photo && (
         <figure>
-          <Image
-            src={story.photo}
-            alt={story.caption}
-            width={640}
-            height={480}
-            unoptimized
-          />
+          {/* Same name as the photo on the News card (app only). */}
+          <ViewTransition
+            name={"news-photo-" + story.id}
+            share="morph"
+            default="none"
+          >
+            <FadeImage
+              src={story.photo}
+              alt={story.caption}
+              width={640}
+              height={480}
+              unoptimized
+            />
+          </ViewTransition>
           <figcaption>{story.caption}</figcaption>
         </figure>
       )}
       <p>{story.summary}</p>
       {story.detail && <div className="preserve-lines">{story.detail}</div>}
       {story.project && (
-        <Link className="text-link" href={"/projects/" + story.project}>
+        <Link
+          className="text-link"
+          href={"/projects/" + story.project}
+          transitionTypes={["nav-forward"]}
+        >
           View project
         </Link>
       )}
@@ -88,7 +104,11 @@ export default async function NewsPage({ params }: Props) {
           <ul>
             {related.map((item) => (
               <li key={item.id}>
-                <Link className="text-link" href={"/news/" + item.id}>
+                <Link
+                  className="text-link"
+                  href={"/news/" + item.id}
+                  transitionTypes={["nav-forward"]}
+                >
                   {item.title}
                   <time dateTime={item.date}>
                     {new Intl.DateTimeFormat("en-GB", {

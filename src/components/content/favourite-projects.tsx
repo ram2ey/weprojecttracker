@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useDeferredValue, useEffect, useState, ViewTransition } from "react";
 import type { PublicContent } from "@/lib/content/types";
 import { ProjectCard } from "../project-card";
+import { SkeletonCards } from "../skeleton";
 import { ProjectCollection, useSavedProjects } from "./project-preferences";
 
 type Result = PublicContent | "unavailable" | "error";
@@ -23,7 +24,9 @@ async function loadProject(slug: string, signal: AbortSignal): Promise<Result> {
 }
 
 export function FavouriteProjects() {
-  const snapshot = useSavedProjects();
+  // Deferred, so removing a project is a transition and its card can fade
+  // out (the ViewTransition below) instead of vanishing.
+  const snapshot = useDeferredValue(useSavedProjects());
   const [attempt, retry] = useState(0);
   const [records, setRecords] = useState<Partial<Record<string, Result>>>({});
   useEffect(() => {
@@ -59,7 +62,12 @@ export function FavouriteProjects() {
   );
   return (
     <>
-      {loading && <p role="status">Loading favourites…</p>}
+      {loading && (
+        <SkeletonCards
+          label="Loading favourites…"
+          count={Math.min(Math.max(slugs.length, 1), 3)}
+        />
+      )}
       {failed && (
         <div className="notice">
           <p role="alert">
@@ -77,11 +85,9 @@ export function FavouriteProjects() {
       {projects.length > 0 && (
         <ProjectCollection count={projects.length}>
           {projects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              resultsHref="/favourites"
-            />
+            <ViewTransition key={project.slug} exit="card-exit" default="none">
+              <ProjectCard project={project} resultsHref="/favourites" />
+            </ViewTransition>
           ))}
         </ProjectCollection>
       )}

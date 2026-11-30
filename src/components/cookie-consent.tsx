@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLeaving } from "./use-leaving";
 import {
   analyticsPath,
   consentCookie,
@@ -71,6 +72,8 @@ export function CookieConsent() {
   const banner = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(false);
+  // The choice is saved at once; the banner just slides away afterwards.
+  const [leaving, leave] = useLeaving();
 
   useEffect(() => {
     function open() {
@@ -98,7 +101,7 @@ export function CookieConsent() {
         "0px",
       );
     };
-  }, [consent]);
+  }, [consent, leaving]);
 
   useEffect(() => {
     if (consent !== "accepted") {
@@ -129,13 +132,14 @@ export function CookieConsent() {
 
   return (
     <>
-      {consent === "unknown" && (
+      {(consent === "unknown" || leaving) && (
         <>
           <div className="cookie-banner-space" aria-hidden="true" />
           <section
             className="cookie-banner"
             aria-label="Cookie preferences"
             ref={banner}
+            data-leaving={leaving ? "" : undefined}
           >
             <div>
               <h2>Optional website statistics</h2>
@@ -148,14 +152,20 @@ export function CookieConsent() {
               <button
                 type="button"
                 className="button button-outline"
-                onClick={() => save("rejected")}
+                onClick={() => {
+                  leave();
+                  save("rejected");
+                }}
               >
                 Deny
               </button>
               <button
                 type="button"
                 className="button button-outline"
-                onClick={() => save("accepted")}
+                onClick={() => {
+                  leave();
+                  save("accepted");
+                }}
               >
                 Accept
               </button>

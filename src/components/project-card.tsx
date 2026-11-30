@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { FavouriteButton } from "./content/project-preferences";
 import { ProjectResultLink } from "./content/results-navigation";
-import Image from "next/image";
+import { FadeImage } from "./fade-image";
 import { Badge } from "./ui/badge";
 import type { PublicContent } from "@/lib/content/types";
 import { statusTone } from "@/lib/projects";
@@ -22,7 +22,7 @@ export function ProjectCard({
           resultsHref={resultsHref}
           className="project-image-link"
         >
-          <Image
+          <FadeImage
             src={"/api/public/thumbnails/" + photo.id}
             alt={photo.caption || p.title}
             width={640}

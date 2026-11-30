@@ -23,7 +23,8 @@ export function UpdatesBell() {
     >
       <Bell aria-hidden="true" />
       {unread > 0 && (
-        <span className="updates-bell-count" aria-hidden="true">
+        // A new key when the count changes replays the pop animation.
+        <span key={unread} className="updates-bell-count" aria-hidden="true">
           {unread >= 50 ? "50+" : unread}
         </span>
       )}

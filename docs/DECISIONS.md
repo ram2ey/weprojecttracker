@@ -14,6 +14,14 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### Motion: functional animation, page transitions in the app (30 Nov 2026)
+
+- **Reverses part of the 5 Nov "no decorative motion" rule** for motion that explains something: touch feedback, where a page came from, what is loading. Nothing purely decorative. Definitions are in the Motion section at the end of `src/app/globals.css`.
+- **App only (view transitions):** tabs crossfade; links into a project, story or setting slide in from the right, return links slide back; a news photo grows into its story page; the tab bar's pill glides to the active tab. Links tag their direction with `transitionTypes` (`tab`, `nav-forward`, `nav-back`); `src/components/page-transition.tsx` maps them to CSS. The header and tab bar have their own transition layers so the page never slides over them. The website keeps instant page changes. Android's back button is instant: Next does not run browser back as a transition.
+- **Website and app:** a slight dip when buttons, cards, list rows and tabs are pressed; photos fade in once loaded (`fade-image.tsx`); shimmering placeholders while Saved and Updates load; the heart and the bell's count pop; removed Saved projects fade out; list and grid crossfade; the cookie banner, notification invite and dialogs slide in and out; filter, photo and FAQ panels open smoothly.
+- Text is only moved, never faded, so contrast stays full (the accessibility checks run during tests). Everything stops for people who prefer reduced motion.
+- _Why:_ testing on a phone, the app felt raw: taps gave no feedback (after the tap flash was removed) and pages snapped.
+
 ### Android app: welcome card and a native look (30 Nov 2026)
 
 - **First launch shows a full-screen welcome card** in the app (never on the website): what the app is for, then **Turn on notifications**, which brings up Android's Allow dialog, or **Not now**. It appears once per phone; the smaller notification invite waits until it has been answered. If notifications are already on, or blocked, the card offers only **Get started**.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore, type CSSProperties } from "react";
 import { Ellipsis, FolderOpen, Heart, Newspaper } from "lucide-react";
 import { appModeValue, appStartPath } from "@/lib/app-mode";
 
@@ -41,16 +41,26 @@ export function AppTabBar() {
     // Links to the homepage (brand, error pages) land on News inside the app.
     if (app && pathname === "/") router.replace(appStartPath);
   }, [app, pathname, router]);
+  const isActive = (match: readonly string[]) =>
+    match.some((path) => pathname === path || pathname.startsWith(path + "/"));
+  const activeIndex = tabs.findIndex((tab) => isActive(tab.match));
   return (
     <nav className="app-tabbar app-only" aria-label="App">
+      {/* One pill that glides to the active tab (globals.css). */}
+      {activeIndex >= 0 && (
+        <span
+          className="app-tabbar-indicator"
+          aria-hidden="true"
+          style={{ "--tab": activeIndex } as CSSProperties}
+        />
+      )}
       {tabs.map(({ href, label, Icon, match }) => {
-        const active = match.some(
-          (path) => pathname === path || pathname.startsWith(path + "/"),
-        );
+        const active = isActive(match);
         return (
           <Link
             key={href}
             href={href}
+            transitionTypes={["tab"]}
             aria-current={
               pathname === href ? "page" : active ? "location" : undefined
             }

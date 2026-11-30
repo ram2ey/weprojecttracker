@@ -2,6 +2,7 @@
 
 import { Heart, LayoutGrid, List } from "lucide-react";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 const prefix = "wassa.favourite.";
 const layoutKey = "wassa.project-layout";
@@ -46,6 +47,8 @@ export function FavouriteButton({
   title: string;
 }) {
   const [error, setError] = useState("");
+  // Counts saves in this view, so the heart pops on save but not on load.
+  const [pops, setPops] = useState(0);
   const key = prefix + slug;
   const saved = useSyncExternalStore(
     subscribe,
@@ -69,7 +72,10 @@ export function FavouriteButton({
           try {
             if (localStorage.getItem(key) !== null)
               localStorage.removeItem(key);
-            else localStorage.setItem(key, String(Date.now()));
+            else {
+              localStorage.setItem(key, String(Date.now()));
+              setPops((n) => n + 1);
+            }
             setError("");
             window.dispatchEvent(new Event(changed));
           } catch {
@@ -79,11 +85,40 @@ export function FavouriteButton({
           }
         }}
       >
-        <Heart aria-hidden="true" fill={saved ? "currentColor" : "none"} />
+        <Heart
+          key={pops}
+          aria-hidden="true"
+          fill={saved ? "currentColor" : "none"}
+          className={pops && saved ? "heart-pop" : undefined}
+        />
       </button>
       {error && <span role="alert">{error}</span>}
     </>
   );
+}
+
+type TransitionDocument = {
+  startViewTransition?: (options: {
+    update: () => void;
+    types: string[];
+  }) => unknown;
+};
+// Crossfades the cards between list and grid (the "layout-switch" view
+// transition in globals.css). Browsers without view transition types, and
+// people who prefer reduced motion, get the instant switch.
+function withLayoutTransition(apply: () => void) {
+  const start = (document as unknown as TransitionDocument).startViewTransition;
+  if (start && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+    try {
+      start.call(document, {
+        update: () => flushSync(apply),
+        types: ["layout-switch"],
+      });
+      return;
+    } catch {
+      /* Older view transition API without types: switch instantly. */
+    }
+  apply();
 }
 
 function layoutSnapshot() {
@@ -120,15 +155,17 @@ export function ProjectCollection({
                 type="button"
                 aria-label={value === "list" ? "List" : "Grid"}
                 aria-pressed={layout === value}
-                onClick={() => {
-                  sessionLayout = value;
-                  try {
-                    localStorage.setItem(layoutKey, value);
-                  } catch {
-                    /* Keep the selection for this session. */
-                  }
-                  window.dispatchEvent(new Event(changed));
-                }}
+                onClick={() =>
+                  withLayoutTransition(() => {
+                    sessionLayout = value;
+                    try {
+                      localStorage.setItem(layoutKey, value);
+                    } catch {
+                      /* Keep the selection for this session. */
+                    }
+                    window.dispatchEvent(new Event(changed));
+                  })
+                }
               >
                 {value === "list" ? (
                   <List aria-hidden="true" />

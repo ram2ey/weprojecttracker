@@ -1,7 +1,7 @@
 import { FavouriteButton } from "./project-preferences";
 import { officeCall, officePhone, officeWhatsApp } from "@/lib/office-contact";
 import { RegisterReturnLink } from "./results-navigation";
-import Image from "next/image";
+import { FadeImage } from "../fade-image";
 import { Badge } from "@/components/ui/badge";
 import type { PublicContent } from "@/lib/content/types";
 import { statusTone } from "@/lib/projects";
@@ -37,7 +37,7 @@ export async function PublishedContentView({
           href={"/api/media/" + a.id}
           aria-label={"Open full image: " + (a.caption || p.title)}
         >
-          <Image
+          <FadeImage
             src={"/api/public/thumbnails/" + a.id}
             alt={a.caption || p.title}
             width={640}

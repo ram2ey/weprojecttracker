@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SkeletonRows } from "@/components/skeleton";
 import {
   fetchFeed,
   isUnread,
@@ -117,6 +118,7 @@ export function UpdatesFeed() {
               ? ""
               : "Loading updates…"}
         </p>
+        {!feed && !error && <SkeletonRows />}
         {!feed && error && (
           <div className="empty-state">
             <h3>Updates could not load.</h3>

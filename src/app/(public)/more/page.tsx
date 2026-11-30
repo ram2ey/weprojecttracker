@@ -30,13 +30,13 @@ export default function MorePage() {
         <h2 id="more-updates">Updates</h2>
         <ul className="more-list">
           <li>
-            <Link href="/updates">
+            <Link href="/updates" transitionTypes={["nav-forward"]}>
               <Bell aria-hidden="true" />
               All updates
             </Link>
           </li>
           <li>
-            <Link href="/updates/settings">
+            <Link href="/updates/settings" transitionTypes={["nav-forward"]}>
               <Settings aria-hidden="true" />
               Notification settings
             </Link>
@@ -59,7 +59,7 @@ export default function MorePage() {
             </a>
           </li>
           <li>
-            <Link href="/contact">
+            <Link href="/contact" transitionTypes={["nav-forward"]}>
               <Info aria-hidden="true" />
               Contact details
             </Link>
@@ -70,7 +70,7 @@ export default function MorePage() {
         <h2 id="more-privacy">Privacy</h2>
         <ul className="more-list">
           <li>
-            <Link href="/privacy">
+            <Link href="/privacy" transitionTypes={["nav-forward"]}>
               <Shield aria-hidden="true" />
               Privacy &amp; Cookies
             </Link>

@@ -1,5 +1,6 @@
 import { Download, Play, Smartphone } from "lucide-react";
-import Image from "next/image";
+import { ViewTransition } from "react";
+import { FadeImage } from "./fade-image";
 import Link from "next/link";
 import { publishedNews } from "@/lib/news/service";
 import { isDesignPreview } from "@/lib/env";
@@ -52,15 +53,22 @@ export function NewsGrid({
       {stories.map((story) => (
         <article key={story.id}>
           {story.photo && (
-            <Image
-              className="news-photo"
-              src={story.photo}
-              alt={story.caption}
-              width={640}
-              height={480}
-              loading="lazy"
-              unoptimized
-            />
+            // The photo carries over into the story page (app only).
+            <ViewTransition
+              name={"news-photo-" + story.id}
+              share="morph"
+              default="none"
+            >
+              <FadeImage
+                className="news-photo"
+                src={story.photo}
+                alt={story.caption}
+                width={640}
+                height={480}
+                loading="lazy"
+                unoptimized
+              />
+            </ViewTransition>
           )}
           <div className="story-meta">
             <span>
@@ -76,11 +84,16 @@ export function NewsGrid({
             className="text-link"
             href={"/news/" + story.id}
             aria-label={"Read more about " + story.title}
+            transitionTypes={["nav-forward"]}
           >
             Read more
           </Link>
           {story.project && (
-            <Link className="text-link" href={"/projects/" + story.project}>
+            <Link
+              className="text-link"
+              href={"/projects/" + story.project}
+              transitionTypes={["nav-forward"]}
+            >
               View project
             </Link>
           )}
