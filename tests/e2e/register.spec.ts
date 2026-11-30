@@ -3408,6 +3408,8 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
       "yes",
     );
     await dialog.getByRole("button", { name: "Close", exact: true }).click();
+    // The dialog slides out before the page behind it is usable again.
+    await expect(dialog).toBeHidden();
   }
   // The hero action shares the same captured browser prompt.
   const closeMenu = page.getByRole("button", {
@@ -3438,6 +3440,7 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
     .getByRole("dialog")
     .getByRole("button", { name: "Close", exact: true })
     .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   // Without a captured prompt, the panel gives manual instructions instead of a dead button.
   await page
     .locator(".register-hero")
@@ -3451,6 +3454,7 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
     .getByRole("dialog")
     .getByRole("button", { name: "Close", exact: true })
     .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
   await expect(page.locator(".register-hero").getByRole("button")).toHaveCount(
     0,
@@ -3467,6 +3471,7 @@ test("install tracker exposes valid app assets, native prompt outcomes, and iPho
     .getByRole("dialog")
     .getByRole("button", { name: "Close", exact: true })
     .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const iphone = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
