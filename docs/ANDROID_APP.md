@@ -32,12 +32,12 @@ Use [Bubblewrap](https://github.com/GoogleChromeLabs/bubblewrap) with the live m
 - Package name: `com.wassaeast.tracker`, the same as `ANDROID_PACKAGE_NAME`
 - App name: `Wassa East Project Tracker`; launcher name: `Wassa East` (both come from the manifest)
 - `enableNotifications: true`, so web push is shown as the app's notifications (Android 13+ asks permission on the first "Turn on notifications" tap)
-- A white-on-transparent monochrome icon for the status bar (`monochromeIconUrl`); this does not exist yet. Without it, Bubblewrap makes the notification icon from the main icon, which shows as a white square in the status bar.
+- A white-on-transparent monochrome icon for the status bar: `monochromeIconUrl` points at `/brand/icon-monochrome-512.png`, also listed in the web manifest with `purpose: "monochrome"`. Without it, Bubblewrap would make the notification icon from the main icon, which shows as a white square.
 - Target the current Play target SDK (API 36 when checked in November 2026)
 - `minSdkVersion: 24` (Android 7.0). Bubblewrap's default of 21 fails the build, because its browser helper library needs 24.
 - Signing key: `./android.keystore` (inside `android/`, ignored by Git), alias `upload`
 
-The project lives in `android/`. Its settings are in `android/twa-manifest.json`; everything else there is generated from that file. After changing it, regenerate with `bubblewrap update --skipVersionUpgrade` (or plain `bubblewrap update` to raise the version for a new upload), run from `android/`.
+The project lives in `android/`. Its settings are in `android/twa-manifest.json`; everything else there is generated from that file. After changing it, regenerate with `bubblewrap update --skipVersionUpgrade` (or plain `bubblewrap update` to raise the version for a new upload), run from `android/`. Bubblewrap downloads the icons from the live site, so deploy icon changes first. `.gitattributes` keeps `twa-manifest.json` in LF line endings, because `manifest-checksum.txt` is a SHA-1 of its exact bytes and Bubblewrap asks to regenerate when they differ.
 
 Keep the generated Android project in the repository, but **never** commit the keystore or its passwords. `.gitignore` already excludes `*.jks`, `*.keystore`, `keystore.properties` and the build output. Store the key and passwords in the password manager.
 

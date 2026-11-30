@@ -14,6 +14,14 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### New logo and app icon: the keystone arch (30 Nov 2026)
+
+- **The national Coat of Arms is no longer used** in the logo, app icons or favicon. It was the crest in the old logo and icons. The consent letter does not cover it, and on an app that says it is not official, a national emblem as the icon would suggest the opposite to Google's reviewers.
+- **The new mark:** an arch whose keystone is still being set. It stands for built work that is nearly done, with no national or government symbol. The arch is green #006B3F and the keystone red #CE1126. The shapes are in `src/lib/brand-mark.ts`, the single source for both the header logo and the icons.
+- **Header logo:** the mark beside the wordmark **WASSA EAST / PROJECT TRACKER**, set as live text in Creato Display, so it is sharp at any size and its accessible name is "Wassa East Project Tracker". The "Staff workspace" label remains for staff pages. `public/brand/wassa-east-logo.png` is removed.
+- **Icons:** `npx tsx scripts/generate-app-icons.ts` writes the 192/512, maskable, monochrome (white on transparent, for Android notifications) and Apple touch icons and `src/app/favicon.ico`. The Android project was regenerated from them.
+- _Why:_ chosen from three concepts (progress pin, rising W, keystone arch) as the most distinctive, legible at 16 px, and suited to infrastructure projects.
+
 ### Independent developer, consent letter, package and name (30 Nov 2026)
 
 The Office of the Member of Parliament for Wassa East Constituency has given a written consent letter ("Letter of consent for the publication of a constituency project tracking application"). It replaces the earlier plan in [PHASE_0_DECISIONS.md](PHASE_0_DECISIONS.md) for an office-owned publisher and Play account.

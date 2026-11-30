@@ -544,9 +544,36 @@ fieldset:disabled select {
   gap: 4px;
   flex-shrink: 0;
 }
-.constituency-logo {
-  width: 220px;
-  height: auto;
+/* Header logo: the arch mark beside a two-line wordmark. Each context sets
+   one font-size on .brand-lockup and everything else scales from it. */
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 1.375rem;
+}
+.brand-mark {
+  flex: none;
+  width: calc(2.1em * 184 / 150);
+  height: 2.1em;
+}
+.brand-wordmark {
+  display: grid;
+  gap: 0.3em;
+  line-height: 1;
+}
+.brand-name {
+  color: var(--brand-green);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.brand-tagline {
+  color: var(--foreground);
+  font-size: max(0.5em, 0.625rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 .constituency-brand-label {
   font-size: 0.7rem;
@@ -759,7 +786,6 @@ footer :is(a, button) {
   width: fit-content;
   margin-bottom: 16px;
 }
-.footer-identity img { max-width: 100%; }
 .mobile-app-section {
   padding-block: clamp(36px, 5vw, 72px);
   background: var(--primary);
@@ -1303,8 +1329,8 @@ input[type="checkbox"] {
   overflow-y: auto;
   border-right: 1px solid var(--border);
 }
-.console-sidebar .constituency-logo {
-  width: 200px;
+.console-sidebar .brand-lockup {
+  font-size: 1.25rem;
 }
 .staff-mobile-bar {
   display: none;
@@ -1550,8 +1576,8 @@ td:first-child {
     min-height: 80px;
     flex-wrap: nowrap;
   }
-  .constituency-logo {
-    width: 190px;
+  .brand-lockup {
+    font-size: 1.2rem;
   }
   .site-header nav {
     gap: 0;
@@ -1608,8 +1634,8 @@ td:first-child {
   .console-main {
     padding: 24px 20px;
   }
-  .console-sidebar .constituency-logo {
-    width: 180px;
+  .console-sidebar .brand-lockup {
+    font-size: 1.125rem;
   }
   #staff-menu > p,
   #staff-menu > a {
@@ -1996,8 +2022,8 @@ td:first-child {
   min-height: 64px;
   padding-block: 8px;
 }
-[data-app="android"] .constituency-logo {
-  width: 160px;
+[data-app="android"] .brand-lockup {
+  font-size: 1.1rem;
 }
 [data-app="android"] .constituency-brand-label {
   display: none;

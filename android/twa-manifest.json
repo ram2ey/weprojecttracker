@@ -15,6 +15,7 @@
   "startUrl": "/news?app=android",
   "iconUrl": "https://wassaeastprojecttracker.com/brand/icon-512.png",
   "maskableIconUrl": "https://wassaeastprojecttracker.com/brand/icon-maskable-512.png",
+  "monochromeIconUrl": "https://wassaeastprojecttracker.com/brand/icon-monochrome-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
