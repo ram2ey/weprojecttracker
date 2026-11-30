@@ -545,12 +545,14 @@ fieldset:disabled select {
   flex-shrink: 0;
 }
 /* Header logo: the arch mark beside a two-line wordmark. Each context sets
-   one font-size on .brand-lockup and everything else scales from it. */
+   one font-size on .brand-lockup and everything else scales from it. Sizes
+   are in px, like the image logo before it: a logo is exempt from text
+   resizing, and growing it at 200% text would push it over the menu button. */
 .brand-lockup {
   display: flex;
   align-items: center;
   gap: 0.45em;
-  font-size: 1.375rem;
+  font-size: 22px;
 }
 .brand-mark {
   flex: none;
@@ -570,7 +572,7 @@ fieldset:disabled select {
 }
 .brand-tagline {
   color: var(--foreground);
-  font-size: max(0.5em, 0.625rem);
+  font-size: max(0.5em, 10px);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1330,7 +1332,7 @@ input[type="checkbox"] {
   border-right: 1px solid var(--border);
 }
 .console-sidebar .brand-lockup {
-  font-size: 1.25rem;
+  font-size: 20px;
 }
 .staff-mobile-bar {
   display: none;
@@ -1577,7 +1579,7 @@ td:first-child {
     flex-wrap: nowrap;
   }
   .brand-lockup {
-    font-size: 1.2rem;
+    font-size: 19px;
   }
   .site-header nav {
     gap: 0;
@@ -1635,7 +1637,7 @@ td:first-child {
     padding: 24px 20px;
   }
   .console-sidebar .brand-lockup {
-    font-size: 1.125rem;
+    font-size: 18px;
   }
   #staff-menu > p,
   #staff-menu > a {
@@ -2023,7 +2025,7 @@ td:first-child {
   padding-block: 8px;
 }
 [data-app="android"] .brand-lockup {
-  font-size: 1.1rem;
+  font-size: 17.5px;
 }
 [data-app="android"] .constituency-brand-label {
   display: none;
