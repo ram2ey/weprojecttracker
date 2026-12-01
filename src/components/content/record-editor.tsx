@@ -58,6 +58,13 @@ export function RecordEditor({
     !publishedRevision.payload.attachments.some((a) =>
       record.files.some((f) => f.id === a.id && !f.withdrawn),
     );
+  // The open draft or submission, if any. A published project is changed by
+  // editing a new draft; the public page keeps the published version until
+  // that draft is approved.
+  const openRevision = record.revisions.find(
+      (r) => r.state === "draft" || r.state === "pending",
+    ),
+    live = !!record.publishedRevisionId && !record.withdrawnAt;
   const dirty = JSON.stringify(payload) !== baseline,
     canLeave = useUnsavedChanges(dirty),
     editable = revision.state === "draft" && canSubmit(role),
@@ -209,8 +216,8 @@ export function RecordEditor({
           <p>
             <strong>The published project has no photograph.</strong> It is
             marked Completed, but its photographs have been withdrawn, so the
-            public page shows none. Create a new draft, add a current photograph
-            and send it for review.
+            public page shows none. Choose Edit project, add a current
+            photograph and send it for review.
           </p>
         </div>
       )}
@@ -239,15 +246,44 @@ export function RecordEditor({
             View published project ↗
           </Link>
         )}
-        {canSubmit(role) &&
-          !record.revisions.some(
-            (r) => r.state === "draft" || r.state === "pending",
-          ) && (
-            <Button disabled={busy} onClick={revise}>
-              Create a new draft
-            </Button>
-          )}
+        {canSubmit(role) && !openRevision && (
+          <Button disabled={busy} onClick={revise}>
+            {live ? "Edit project" : "Create a new draft"}
+          </Button>
+        )}
       </div>
+      {canSubmit(role) && !editable && openRevision?.id !== revision.id && (
+        <div className="notice" role="status">
+          {openRevision ? (
+            <p>
+              Changes are in progress in Revision {openRevision.number} (
+              {openRevision.state === "pending"
+                ? "waiting for approval"
+                : "draft"}
+              ).{" "}
+              <Link
+                href={
+                  "/admin/content/" + record.id + "?revision=" + openRevision.id
+                }
+              >
+                Open Revision {openRevision.number}
+              </Link>
+            </p>
+          ) : (
+            <p>
+              {revision.id === record.publishedRevisionId && live
+                ? "This is the published version, so it can’t be changed directly. "
+                : "This revision is locked. "}
+              Choose{" "}
+              <strong>{live ? "Edit project" : "Create a new draft"}</strong> to
+              make changes in a new draft.
+              {live
+                ? " The public page keeps showing the published version until you approve the changes."
+                : ""}
+            </p>
+          )}
+        </div>
+      )}
       {revision.decisionReason && (
         <p className="notice">{revision.decisionReason}</p>
       )}
