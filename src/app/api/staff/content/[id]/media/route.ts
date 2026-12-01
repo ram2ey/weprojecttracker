@@ -10,7 +10,7 @@ export async function POST(
   const { id } = await context.params;
   return staffApi(request, async (actor) => {
     z.uuid().parse(id);
-    if (!(await consumeLimit(`uploads:${actor.id}`, 30, 3600)))
+    if (!(await consumeLimit(`uploads:${actor.id}`, 200, 3600)))
       throw new ContentError(429, "Upload limit reached. Try again later.");
     const type = request.headers.get("content-type") ?? "";
     if (!type.startsWith("multipart/form-data;"))
