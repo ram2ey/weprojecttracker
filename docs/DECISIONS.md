@@ -14,6 +14,13 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### Projects: edit after publishing, share button, status colours (1 Dec 2026)
+
+- **Editing a published project:** the project editor shows **Edit project** on a published project. It opens a new draft copied from the published version; the public page keeps the published version until that draft is sent for review and approved (the existing revision flow, unchanged on the server). A locked revision now says why it is locked and how to change it, and links to the open draft if there is one.
+- **Share icon** on project cards and project pages. Clicking it drops down a menu of where to share: WhatsApp, Facebook, X and Copy link, plus "More options…" for the phone's own share sheet where the browser supports it (phones and the Android app). Shared links are the public `/projects/<slug>` page. Component: `src/components/content/share-button.tsx`.
+- **Status colours:** **Ongoing is amber**, Completed green, Planned neutral, and Delayed, Suspended and Cancelled red (`statusTone` in `src/lib/projects.ts`). Previously Ongoing was neutral and Delayed amber. Status badges get a coloured dot, and project cards a coloured stripe along the top.
+- _Why:_ requested by the developer: published projects looked uneditable, people wanted to pass projects on through WhatsApp, and ongoing and completed work should be told apart at a glance.
+
 ### Staff uploads: 200 files per hour (1 Dec 2026)
 
 - **Each staff account can upload up to 200 files per hour** (was 30). Set in `src/app/api/staff/content/[id]/media/route.ts`; the count lives in `app_rate_limit` under `uploads:<staff id>` and resets an hour after the first upload in the window.

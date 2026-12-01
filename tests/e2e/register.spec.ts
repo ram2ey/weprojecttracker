@@ -2989,7 +2989,8 @@ test("phone grid, comment shortcuts and browser favourites work across pages and
     expect(second.x).toBeGreaterThan(first.x + first.width);
     for (const control of [
       card.locator("h2 a"),
-      card.getByRole("button"),
+      card.getByRole("button", { name: /^Favourite / }),
+      card.getByRole("button", { name: /^Share / }),
       card.getByRole("link", { name: /Write a comment on/ }),
     ]) {
       await control.focus();
@@ -2997,12 +2998,11 @@ test("phone grid, comment shortcuts and browser favourites work across pages and
       expect((await control.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     }
   }
-  await card.getByRole("button").click();
+  await card.getByRole("button", { name: /^Favourite / }).click();
   await page.reload();
-  await expect(card.getByRole("button")).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    card.getByRole("button", { name: /^Favourite / }),
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(
     page.getByRole("button", { name: "Grid", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
@@ -3026,7 +3026,7 @@ test("phone grid, comment shortcuts and browser favourites work across pages and
   ).toContainText("Page 2");
   const secondCard = page.locator(".project-card").nth(1);
   const secondTitle = (await secondCard.locator("h2").innerText()).trim();
-  await secondCard.getByRole("button").click();
+  await secondCard.getByRole("button", { name: /^Favourite / }).click();
   const saved = await context.newPage();
   await saved.setViewportSize({ width: 360, height: 820 });
   await saved.goto("/favourites");
@@ -3045,7 +3045,7 @@ test("phone grid, comment shortcuts and browser favourites work across pages and
   await expect(
     page.getByRole("button", { name: "List", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
-  await secondCard.getByRole("button").click();
+  await secondCard.getByRole("button", { name: /^Favourite / }).click();
   await expect(saved.locator(".project-card")).toHaveCount(1);
   await pool.query(
     "UPDATE content_record SET comments_enabled=false WHERE slug=$1",
@@ -3080,10 +3080,9 @@ test("phone grid, comment shortcuts and browser favourites work across pages and
   await expect(
     saved.getByRole("heading", { name: "No favourites yet" }),
   ).toBeVisible();
-  await expect(card.getByRole("button")).toHaveAttribute(
-    "aria-pressed",
-    "false",
-  );
+  await expect(
+    card.getByRole("button", { name: /^Favourite / }),
+  ).toHaveAttribute("aria-pressed", "false");
   await saved.close();
 });
 

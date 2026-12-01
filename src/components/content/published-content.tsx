@@ -1,4 +1,5 @@
 import { FavouriteButton } from "./project-preferences";
+import { ShareButton } from "./share-button";
 import { officeCall, officePhone, officeWhatsApp } from "@/lib/office-contact";
 import { RegisterReturnLink } from "./results-navigation";
 import { FadeImage } from "../fade-image";
@@ -76,6 +77,7 @@ export async function PublishedContentView({
         <div className="project-actions">
           <Badge tone={statusTone(p.status)}>{p.status}</Badge>
           <FavouriteButton slug={r.slug} title={p.title} />
+          <ShareButton slug={r.slug} title={p.title} />
         </div>
       </div>
       <section className="detail-section">

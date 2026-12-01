@@ -1046,6 +1046,85 @@ footer :is(a, button) {
   background: #edf0ee;
   color: #405249;
 }
+/* Project status (1 Dec 2026): ongoing amber, completed green. A dot on the
+   badge and a stripe along the top of each card make it readable at a glance. */
+:is(.badge-green, .badge-amber, .badge-red) .badge-dot {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.project-card[data-status="amber"] {
+  border-top: 4px solid #d99a1e;
+}
+.project-card[data-status="green"] {
+  border-top: 4px solid #006b3f;
+}
+.project-card[data-status="red"] {
+  border-top: 4px solid #b53335;
+}
+/* Share menu: drops down from the share icon (rendered in a portal, so card
+   corners don't clip it). */
+.share-menu {
+  min-width: 200px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 16%);
+  z-index: 110;
+}
+.share-menu-label {
+  padding: 6px 12px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.share-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+}
+.share-menu [role="menuitem"][data-highlighted] {
+  background: var(--muted);
+}
+.share-menu svg {
+  width: 18px;
+  height: 18px;
+}
+.share-copied {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: var(--foreground);
+  color: var(--card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  z-index: 120;
+}
+.share-copied svg {
+  width: 16px;
+  height: 16px;
+}
+[data-app="android"] .share-copied {
+  bottom: calc(var(--app-tabbar-space) + 12px + env(safe-area-inset-bottom));
+}
 label {
   display: grid;
   gap: 8px;

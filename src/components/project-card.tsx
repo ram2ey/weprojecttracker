@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import { FavouriteButton } from "./content/project-preferences";
+import { ShareButton } from "./content/share-button";
 import { ProjectResultLink } from "./content/results-navigation";
 import { FadeImage } from "./fade-image";
 import { Badge } from "./ui/badge";
@@ -15,7 +16,7 @@ export function ProjectCard({
   const p = r.payload,
     photo = p.attachments[0];
   return (
-    <article className="project-card">
+    <article className="project-card" data-status={statusTone(p.status)}>
       {photo && (
         <ProjectResultLink
           slug={r.slug}
@@ -62,6 +63,7 @@ export function ProjectCard({
           </time>
           <div className="project-actions">
             <FavouriteButton slug={r.slug} title={p.title} />
+            <ShareButton slug={r.slug} title={p.title} />
             <ProjectResultLink
               className="project-action"
               comments
