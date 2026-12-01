@@ -14,6 +14,12 @@ When a decision changes, update its entry and give the new date. Don't delete th
 
 ## Decisions
 
+### Staff uploads: 200 files per hour (1 Dec 2026)
+
+- **Each staff account can upload up to 200 files per hour** (was 30). Set in `src/app/api/staff/content/[id]/media/route.ts`; the count lives in `app_rate_limit` under `uploads:<staff id>` and resets an hour after the first upload in the window.
+- The other upload limits are unchanged: 10 MB and 40 megapixels per image, JPEG/PNG/WebP only, 100 files per record.
+- _Why:_ with a single Admin doing all the photo uploads, 30 an hour was blocking normal batches. The limit stays so a stolen session can't flood the server.
+
 ### Motion: functional animation, page transitions in the app (30 Nov 2026)
 
 - **Reverses part of the 5 Nov "no decorative motion" rule** for motion that explains something: touch feedback, where a page came from, what is loading. Nothing purely decorative. Definitions are in the Motion section at the end of `src/app/globals.css`.
